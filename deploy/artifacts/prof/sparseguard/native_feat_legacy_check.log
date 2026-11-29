@@ -1,0 +1,7 @@
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.2027 ms
+MEAN 23.1773 ms over 20 iters
+graph iter 0: 22.5641 ms
+MEAN 22.286 ms over 20 iters (graph)
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat_legacy_check

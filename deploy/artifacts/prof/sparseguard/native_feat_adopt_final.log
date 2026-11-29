@@ -1,0 +1,8 @@
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 22.1881 ms
+MEAN 22.1094 ms over 100 iters
+graph iter 0: 21.4064 ms
+MEAN 21.1846 ms over 100 iters (graph)
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat_adopt_final

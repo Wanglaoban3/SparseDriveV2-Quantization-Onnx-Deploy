@@ -1,0 +1,145 @@
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 22.2297 ms
+MEAN 22.2297 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat24_final/val_00
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 22.3112 ms
+MEAN 22.3112 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat24_final/val_01
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 22.1971 ms
+MEAN 22.1971 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat24_final/val_02
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 22.2262 ms
+MEAN 22.2262 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat24_final/val_03
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 22.0308 ms
+MEAN 22.0308 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat24_final/val_04
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 22.0939 ms
+MEAN 22.0939 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat24_final/val_05
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 22.158 ms
+MEAN 22.158 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat24_final/val_06
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 22.2491 ms
+MEAN 22.2491 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat24_final/val_07
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 22.2147 ms
+MEAN 22.2147 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat24_final/val_08
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 22.1189 ms
+MEAN 22.1189 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat24_final/val_09
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 22.0733 ms
+MEAN 22.0733 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat24_final/val_10
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 22.2126 ms
+MEAN 22.2126 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat24_final/val_11
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 22.3296 ms
+MEAN 22.3296 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat24_final/val_12
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 22.3473 ms
+MEAN 22.3473 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat24_final/val_13
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 22.366 ms
+MEAN 22.366 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat24_final/val_14
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 25.5636 ms
+MEAN 25.5636 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat24_final/val_15
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 30.2847 ms
+MEAN 30.2847 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat24_final/val_16
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 40.348 ms
+MEAN 40.348 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat24_final/val_17
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 22.3215 ms
+MEAN 22.3215 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat24_final/val_18
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 22.3316 ms
+MEAN 22.3316 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat24_final/val_19
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 22.2986 ms
+MEAN 22.2986 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat24_final/val_20
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 22.1286 ms
+MEAN 22.1286 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat24_final/val_21
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 22.1804 ms
+MEAN 22.1804 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat24_final/val_22
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 22.3716 ms
+MEAN 22.3716 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat24_final/val_23
+samples=24

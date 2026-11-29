@@ -1,0 +1,32 @@
+==== base1 ====
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.093 ms
+MEAN 23.2064 ms over 200 iters
+graph iter 0: 22.4539 ms
+MEAN 22.2833 ms over 200 iters (graph)
+==== cand1 ====
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 22.2049 ms
+MEAN 22.1028 ms over 200 iters
+graph iter 0: 21.4106 ms
+MEAN 21.167 ms over 200 iters (graph)
+==== base2 ====
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.1597 ms
+MEAN 23.1935 ms over 200 iters
+graph iter 0: 22.4789 ms
+MEAN 22.2776 ms over 200 iters (graph)
+==== cand2 ====
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 22.1566 ms
+MEAN 22.1003 ms over 200 iters
+graph iter 0: 21.4468 ms
+MEAN 21.1734 ms over 200 iters (graph)

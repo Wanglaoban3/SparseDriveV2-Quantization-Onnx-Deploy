@@ -1,0 +1,117 @@
+{
+  "src": "deploy\\artifacts\\sparsedrive_fp16_graph_fix3_sumf.onnx",
+  "dst": "deploy\\artifacts\\sparsedrive_fp16_graph_fix3_sumf_mask.onnx",
+  "sites": [
+    {
+      "dfa": "/model/_trajectory_head/decoder/layers.0/p_deform_model/DeformableAggregation",
+      "logits": "/model/_trajectory_head/decoder/layers.0/p_deform_model/Reshape_2_output_0",
+      "mask_source": "/model/_trajectory_head/decoder/layers.0/p_deform_model/Cast_5_output_0",
+      "mask_source_semantics": "invalid",
+      "mask_source_shape": [
+        1,
+        1024,
+        3,
+        1,
+        500,
+        1
+      ],
+      "compact_valid_mask": "/model/_trajectory_head/decoder/layers.0/p_deform_model/DeformableAggregation_valid_mask_compact",
+      "mask": "/model/_trajectory_head/decoder/layers.0/p_deform_model/DeformableAggregation_valid_mask",
+      "expanded_mask": "/model/_trajectory_head/decoder/layers.0/p_deform_model/DeformableAggregation_valid_mask_expanded",
+      "loc_shape": [
+        1,
+        512000,
+        3,
+        2
+      ],
+      "shape": [
+        1,
+        1024,
+        6000
+      ],
+      "expanded_shape": [
+        1,
+        1024,
+        3,
+        4,
+        500,
+        1
+      ]
+    },
+    {
+      "dfa": "/model/_trajectory_head/decoder/layers.1/p_deform_model/DeformableAggregation",
+      "logits": "/model/_trajectory_head/decoder/layers.1/p_deform_model/Reshape_2_output_0",
+      "mask_source": "/model/_trajectory_head/decoder/layers.1/p_deform_model/Cast_5_output_0",
+      "mask_source_semantics": "invalid",
+      "mask_source_shape": [
+        1,
+        128,
+        3,
+        1,
+        500,
+        1
+      ],
+      "compact_valid_mask": "/model/_trajectory_head/decoder/layers.1/p_deform_model/DeformableAggregation_valid_mask_compact",
+      "mask": "/model/_trajectory_head/decoder/layers.1/p_deform_model/DeformableAggregation_valid_mask",
+      "expanded_mask": "/model/_trajectory_head/decoder/layers.1/p_deform_model/DeformableAggregation_valid_mask_expanded",
+      "loc_shape": [
+        1,
+        64000,
+        3,
+        2
+      ],
+      "shape": [
+        1,
+        128,
+        6000
+      ],
+      "expanded_shape": [
+        1,
+        128,
+        3,
+        4,
+        500,
+        1
+      ]
+    },
+    {
+      "dfa": "/model/_trajectory_head/decoder/layers.1/t_deform_model/DeformableAggregation",
+      "logits": "/model/_trajectory_head/decoder/layers.1/t_deform_model/Reshape_2_output_0",
+      "mask_source": "/model/_trajectory_head/decoder/layers.1/t_deform_model/Cast_5_output_0",
+      "mask_source_semantics": "invalid",
+      "mask_source_shape": [
+        1,
+        400,
+        3,
+        1,
+        80,
+        1
+      ],
+      "compact_valid_mask": "/model/_trajectory_head/decoder/layers.1/t_deform_model/DeformableAggregation_valid_mask_compact",
+      "mask": "/model/_trajectory_head/decoder/layers.1/t_deform_model/DeformableAggregation_valid_mask",
+      "expanded_mask": "/model/_trajectory_head/decoder/layers.1/t_deform_model/DeformableAggregation_valid_mask_expanded",
+      "loc_shape": [
+        1,
+        32000,
+        3,
+        2
+      ],
+      "shape": [
+        1,
+        400,
+        960
+      ],
+      "expanded_shape": [
+        1,
+        400,
+        3,
+        4,
+        80,
+        1
+      ]
+    }
+  ],
+  "public_io_unchanged": true,
+  "added_initializers": 6,
+  "added_nodes": 9
+}

@@ -1,0 +1,145 @@
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.2763 ms
+MEAN 23.2763 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid24/val_00
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.2981 ms
+MEAN 23.2981 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid24/val_01
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.305 ms
+MEAN 23.305 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid24/val_02
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.3688 ms
+MEAN 23.3688 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid24/val_03
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.0311 ms
+MEAN 23.0311 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid24/val_04
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.1954 ms
+MEAN 23.1954 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid24/val_05
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.11 ms
+MEAN 23.11 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid24/val_06
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.2142 ms
+MEAN 23.2142 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid24/val_07
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.3262 ms
+MEAN 23.3262 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid24/val_08
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.0583 ms
+MEAN 23.0583 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid24/val_09
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.0627 ms
+MEAN 23.0627 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid24/val_10
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.2007 ms
+MEAN 23.2007 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid24/val_11
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.4095 ms
+MEAN 23.4095 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid24/val_12
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.4474 ms
+MEAN 23.4474 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid24/val_13
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.2223 ms
+MEAN 23.2223 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid24/val_14
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.386 ms
+MEAN 23.386 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid24/val_15
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.5625 ms
+MEAN 23.5625 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid24/val_16
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.378 ms
+MEAN 23.378 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid24/val_17
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.4027 ms
+MEAN 23.4027 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid24/val_18
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.4481 ms
+MEAN 23.4481 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid24/val_19
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.3839 ms
+MEAN 23.3839 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid24/val_20
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.5133 ms
+MEAN 23.5133 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid24/val_21
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.3046 ms
+MEAN 23.3046 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid24/val_22
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.5395 ms
+MEAN 23.5395 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid24/val_23
+samples=24

@@ -71,3 +71,33 @@ docs/superpowers/
 AGENTS.md
 _tmp_*
 _test_*.py
+
+# locvalid / native-layout campaign: keep curated evidence only
+deploy/artifacts/prof/sparseguard/**
+!deploy/artifacts/prof/sparseguard/README.md
+!deploy/artifacts/prof/sparseguard/locvalid_ab/
+!deploy/artifacts/prof/sparseguard/locvalid_ab/timing.log
+!deploy/artifacts/prof/sparseguard/native_loc_ab/
+!deploy/artifacts/prof/sparseguard/native_loc_ab/timing.log
+!deploy/artifacts/prof/sparseguard/native_feat_ab/
+!deploy/artifacts/prof/sparseguard/native_feat_ab/timing.log
+!deploy/artifacts/prof/sparseguard/locvalid_module.log
+!deploy/artifacts/prof/sparseguard/locvalid_adopt_final_timing.log
+!deploy/artifacts/prof/sparseguard/locvalid_m2.log
+!deploy/artifacts/prof/sparseguard/locvalid_m3.log
+!deploy/artifacts/prof/sparseguard/native_loc_module.log
+!deploy/artifacts/prof/sparseguard/native_feat_module.log
+!deploy/artifacts/prof/sparseguard/native_feat_adopt_final.log
+!deploy/artifacts/prof/sparseguard/native_feat_final_check.log
+!deploy/artifacts/prof/sparseguard/native_feat_legacy_check.log
+!deploy/artifacts/prof/sparseguard/native_feat_m2_final.log
+!deploy/artifacts/prof/sparseguard/native_feat_m3_final.log
+!deploy/artifacts/prof/sparseguard/dfa_native_feat_graph_build.log
+!deploy/artifacts/prof/sparseguard/dfa_native_loc_graph_build.log
+
+# rejected/duplicate plugin candidates and local rollback copies
+deploy/artifacts/plugin/dfa_plugin_*.cu
+deploy/artifacts/plugin/dfa_plugin.cu.bak_pre_*
+deploy/artifacts/plugin/dfa_bench_mask*.cu
+deploy/artifacts/plugin/dfa_bench_sparseguard.cu
+deploy/artifacts/plugin/dfa_bench_native_loc.cu

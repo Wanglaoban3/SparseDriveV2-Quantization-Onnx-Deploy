@@ -1,0 +1,829 @@
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.4302 ms
+MEAN 23.4302 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/0110efb6cf705692
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.5004 ms
+MEAN 23.5004 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/02e78191bf845092
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.4075 ms
+MEAN 23.4075 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/03cf8e8ed0915fe1
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.6487 ms
+MEAN 23.6487 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/058e86bcd61a50f9
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.3671 ms
+MEAN 23.3671 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/08f8db733c8a5384
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.6594 ms
+MEAN 23.6594 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/0979d00e06e75df7
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.3609 ms
+MEAN 23.3609 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/0a582aacb7e8549e
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.282 ms
+MEAN 23.282 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/0b5abd8495525a60
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.3634 ms
+MEAN 23.3634 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/0c0203540b165628
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.4036 ms
+MEAN 23.4036 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/0cc018e52b5553c8
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.5179 ms
+MEAN 23.5179 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/0f7b2eac06fb583b
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.5178 ms
+MEAN 23.5178 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/100e1f418c6156a2
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.5946 ms
+MEAN 23.5946 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/10f1519622fb557e
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.4016 ms
+MEAN 23.4016 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/1128ab6e43675ebb
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.3006 ms
+MEAN 23.3006 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/159d4fb387015d29
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.4785 ms
+MEAN 23.4785 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/16f658e44f615c4d
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.3643 ms
+MEAN 23.3643 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/17f8c53191765031
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.2212 ms
+MEAN 23.2212 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/182af302b08b5c94
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.4488 ms
+MEAN 23.4488 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/1906410e9fea5257
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.3412 ms
+MEAN 23.3412 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/1a76367220495a43
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.6411 ms
+MEAN 23.6411 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/1c922a7f96245491
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.2033 ms
+MEAN 23.2033 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/1fdb499ee06d5afe
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.5239 ms
+MEAN 23.5239 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/201be20f235e537c
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.2742 ms
+MEAN 23.2742 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/203d0a6cad805900
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.5764 ms
+MEAN 23.5764 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/239a36414ce551de
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.196 ms
+MEAN 23.196 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/27068d25a6ec5544
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 22.9846 ms
+MEAN 22.9846 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/28bd4bc16c6c59ba
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.2244 ms
+MEAN 23.2244 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/28d4e8d52f6959fa
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.4597 ms
+MEAN 23.4597 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/28d60c4ce7af52cb
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.2709 ms
+MEAN 23.2709 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/2a2dc7fa004952bb
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.395 ms
+MEAN 23.395 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/2a56e59564ab5860
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.5846 ms
+MEAN 23.5846 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/2aad3418f5ef515b
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.4611 ms
+MEAN 23.4611 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/3010009fcb295507
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.2971 ms
+MEAN 23.2971 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/31f1c6fc84cd5d9c
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.1751 ms
+MEAN 23.1751 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/3284cd057b4e5c4c
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.2007 ms
+MEAN 23.2007 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/34369dd45b885ef6
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.3806 ms
+MEAN 23.3806 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/34df25d21e8b5715
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.1615 ms
+MEAN 23.1615 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/3a153391e4a358d9
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.4367 ms
+MEAN 23.4367 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/3a61d7ced3ca590d
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.163 ms
+MEAN 23.163 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/3abe90ea4f655478
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.3523 ms
+MEAN 23.3523 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/3b33d44fb39a530b
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.3211 ms
+MEAN 23.3211 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/3d2120dc97445f8a
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.199 ms
+MEAN 23.199 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/463b77413b1f5db6
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.3966 ms
+MEAN 23.3966 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/47688f8dcf9d547f
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.2861 ms
+MEAN 23.2861 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/47e024696bf85a8b
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.2187 ms
+MEAN 23.2187 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/47e15d0bf9795210
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.5019 ms
+MEAN 23.5019 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/4a6d03cb04695889
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.4112 ms
+MEAN 23.4112 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/4e97cb2d92db5830
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.2636 ms
+MEAN 23.2636 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/4fd0254ab4115427
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.1736 ms
+MEAN 23.1736 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/506df6f5f2c35944
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.2826 ms
+MEAN 23.2826 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/52aa8f890b735f6b
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.443 ms
+MEAN 23.443 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/52d2f017fb1558b1
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.2148 ms
+MEAN 23.2148 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/54e89a77ee135c04
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.5531 ms
+MEAN 23.5531 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/56df00e642b45ea5
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.3734 ms
+MEAN 23.3734 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/588d51c738d551d0
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.3939 ms
+MEAN 23.3939 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/5e5bee6716b357f0
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.1673 ms
+MEAN 23.1673 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/61c8cb492eaf56da
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.392 ms
+MEAN 23.392 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/62eb6216a6425da9
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.4762 ms
+MEAN 23.4762 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/637e0946539456ce
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.2339 ms
+MEAN 23.2339 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/699be6da6ef255c6
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.1932 ms
+MEAN 23.1932 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/6bf4ad74da62568e
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.4508 ms
+MEAN 23.4508 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/6c8d443a20da50db
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.1749 ms
+MEAN 23.1749 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/6df1e30977785789
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.1175 ms
+MEAN 23.1175 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/6fe976540ad75957
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.3317 ms
+MEAN 23.3317 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/71a3391d74045a10
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.2772 ms
+MEAN 23.2772 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/734d1c50b9ec5327
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.3699 ms
+MEAN 23.3699 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/784c025d66de5ceb
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.4734 ms
+MEAN 23.4734 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/78bfd347670158a2
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.2981 ms
+MEAN 23.2981 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/7be91f052cec5ed4
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.5554 ms
+MEAN 23.5554 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/7c70365a01645f16
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.4502 ms
+MEAN 23.4502 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/7cce486251cc5774
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.3812 ms
+MEAN 23.3812 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/803569f800575929
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.2412 ms
+MEAN 23.2412 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/80cbb31664715d6c
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.494 ms
+MEAN 23.494 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/8111edd783655ec5
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.458 ms
+MEAN 23.458 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/82615fcbb4d75b53
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.12 ms
+MEAN 23.12 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/83f2abebb7775f3e
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.2314 ms
+MEAN 23.2314 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/860bb408ee8a559b
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.4117 ms
+MEAN 23.4117 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/88d08f76270d5e37
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.4555 ms
+MEAN 23.4555 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/88e02056dde15d41
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.2885 ms
+MEAN 23.2885 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/8f58e126b1d35abe
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.256 ms
+MEAN 23.256 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/916e6f64dd5c5cf5
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.4608 ms
+MEAN 23.4608 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/91ce5224c5315c73
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.8397 ms
+MEAN 23.8397 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/92b7fb405f2f5ccf
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.4168 ms
+MEAN 23.4168 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/9352f44f6db657df
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.5911 ms
+MEAN 23.5911 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/9438eab530575244
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.3788 ms
+MEAN 23.3788 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/99551be60459573c
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.1754 ms
+MEAN 23.1754 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/9a5420ab54295c1f
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.5077 ms
+MEAN 23.5077 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/9b3dea7c20c75987
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.4684 ms
+MEAN 23.4684 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/9b655d2471cb531b
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.6076 ms
+MEAN 23.6076 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/9bc4c16fd9db56ff
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.6015 ms
+MEAN 23.6015 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/9f37b5755d545c9b
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.2267 ms
+MEAN 23.2267 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/9f576445d12a5b52
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.5669 ms
+MEAN 23.5669 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/a0ff0dff8e5d512f
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.5056 ms
+MEAN 23.5056 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/a4e743d34ef058c5
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.5151 ms
+MEAN 23.5151 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/a5c9bcab52165145
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.5242 ms
+MEAN 23.5242 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/a68ae46331e55394
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.3662 ms
+MEAN 23.3662 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/aa1a71ec906c5f59
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.2771 ms
+MEAN 23.2771 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/aa96f52b95b155e7
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.6258 ms
+MEAN 23.6258 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/ab0473e852235c3a
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.3147 ms
+MEAN 23.3147 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/ab24fa43b3d95568
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.4456 ms
+MEAN 23.4456 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/ad69184f0e215af6
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.3691 ms
+MEAN 23.3691 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/aea085dd82275daf
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.5655 ms
+MEAN 23.5655 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/b101cf0ddd475e3d
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.3209 ms
+MEAN 23.3209 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/b1e97fd2ea285d1c
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.3534 ms
+MEAN 23.3534 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/b367643a70e250b9
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.3929 ms
+MEAN 23.3929 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/bdcc70c45a095f1c
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.6171 ms
+MEAN 23.6171 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/c0ee4f794af35185
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.4384 ms
+MEAN 23.4384 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/c59249f6dc3d5956
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.0985 ms
+MEAN 23.0985 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/c89573b25c8d57ac
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.5426 ms
+MEAN 23.5426 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/ca9e7281adce5212
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.396 ms
+MEAN 23.396 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/cc74fd0beab35567
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.5059 ms
+MEAN 23.5059 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/d19a23f6a5385fa0
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.4558 ms
+MEAN 23.4558 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/d33b915d4e1b5c29
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.4934 ms
+MEAN 23.4934 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/d38905854e5f55a3
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.1553 ms
+MEAN 23.1553 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/d3d4ab678d335a44
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.2156 ms
+MEAN 23.2156 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/d890673e042a5399
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.2397 ms
+MEAN 23.2397 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/d8f6ccef2f895d6c
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.4701 ms
+MEAN 23.4701 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/d9816222a1f5591e
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.6772 ms
+MEAN 23.6772 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/d998f63bce8a512e
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.4142 ms
+MEAN 23.4142 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/da4ae3a1eb125028
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.3837 ms
+MEAN 23.3837 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/dbb7594c1f47598d
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.3461 ms
+MEAN 23.3461 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/ddcc59d0bbae5c17
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.4816 ms
+MEAN 23.4816 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/ddfbc4edaaae53b5
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.3477 ms
+MEAN 23.3477 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/de7019f0af025036
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.3857 ms
+MEAN 23.3857 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/df51e1fc27e254b6
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.5067 ms
+MEAN 23.5067 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/e36a86d0bbdb56d1
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.3764 ms
+MEAN 23.3764 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/e5f8dfb583be51bf
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.3843 ms
+MEAN 23.3843 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/ea422842e0e655b3
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.7161 ms
+MEAN 23.7161 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/ed7a5232dc7c5008
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.4505 ms
+MEAN 23.4505 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/edd3855723a15baa
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.345 ms
+MEAN 23.345 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/efd0c9d43d9f5027
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.5167 ms
+MEAN 23.5167 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/eff101b2b3ea514d
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.38 ms
+MEAN 23.38 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/f0ac2804298b564f
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.5155 ms
+MEAN 23.5155 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/f328205fbdc05912
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.6013 ms
+MEAN 23.6013 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/f796c5d79b9d5775
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.4846 ms
+MEAN 23.4846 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/f8055a08fd195ca3
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.7268 ms
+MEAN 23.7268 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/f839f8d2874c5268
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.3713 ms
+MEAN 23.3713 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/locvalid138/fe4adf695f83508a
+scenes=138

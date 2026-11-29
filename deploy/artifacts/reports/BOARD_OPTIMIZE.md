@@ -1,6 +1,6 @@
-# SparseDriveV2 板端延迟优化战役（71.30 → 22.92 ms，−67.9%）
+# SparseDriveV2 板端延迟优化战役（71.30 → 21.18 ms，−70.3%）
 
-本文件记录把 SparseDriveV2 在车端 Orin 上的单帧端到端延迟从 71.30ms 压到 22.92ms 的
+本文件记录把 SparseDriveV2 在车端 Orin 上的单帧端到端延迟从 71.30ms 压到 21.18ms 的
 完整过程：每一步做了什么、带来多少收益、怎么验证的、踩过什么坑、哪些路线被证伪关闭。
 所有数字均为板上实测，证据文件（逐层 profile / 门禁报告 / 战报）随仓库分发，
  见 `deploy/artifacts/reports/` 与 `deploy/artifacts/prof/`。
@@ -51,8 +51,10 @@
 | 6 | R6 | FusedMHA v1：7 块 × 12 节点注意力链 → 单插件 kernel（flash 风格） | 32.67 | −1.58 | `mha_fusion_v1.md` |
 | 7 | R7 | FusedMHA v2：smem K/V tile 双缓冲 flash-tile（chunk 转置布局 + 预取管线） | 29.68 | −2.99 | `mha_fusion_v1.md` |
 | 8 | R8 | sumfusion v5：anchor 级求和收进 gather 核（消 262MB ReduceSum 往返） | 22.92 | −6.76 | `dfa_sumfusion.md` |
+| 9 | R9 | locvalid：插件内精确重算 softmax validity，稀疏读 `-inf` logits | 22.27 | −0.63 | `dfa_locvalid.md` |
+| 10 | R10 | native-feature：四个尺度直接进 DFA，打包 level+局部 offset | 21.18 | −1.11 | `dfa_native_layout.md` |
 
-累计 **71.30 → 22.92ms（−67.9%）**。每轮都过了 M2+M3 才转正；M3 的逐场景 CSV 全部留档。
+累计 **71.30 → 21.18ms（−70.3%）**。每轮都过了 M2+M3 才转正；M3 的逐场景 CSV 全部留档。
 
 ## 4. 各轮要点
 
@@ -88,6 +90,20 @@ warp-per-(anchor,chunk)、fp32 寄存器累加、SPLIT 按 anchor 数自适应 +
 插件输出直接是 [bs,A,C]。图上删除 Reshape_6/Cast/ReduceSum_1 ×3 块。
 M2 traj_l1 0.0469 优于上一版；M3 dev 协议 +0.0006 PASS。见 `dfa_sumfusion.md`。
 
+### R9：locvalid plan 稀疏读（22.92 → 22.27）
+
+从 `_get_weights` 语义出发，在插件内重算 softmax validity：有相机 valid 时只处理
+valid 相机，整点无 valid 相机时保留全部 finite logits。只跳过确定 `-inf` 的项，
+不增加图边。同引擎 graph 22.9027→22.2743ms，模块 plan 三几何加速
+1.240×/1.221×/1.272×；M2/M3 全过，138×8 输出逐位一致。见 `dfa_locvalid.md`。
+
+### R10：feature 多尺度原生布局（22.27 → 21.18）
+
+四个 `[bs,cams,HW_l,C]` level 直接进 DFA，删除 Concat/Cast；Entry48 offset 打包
+`level + level内局部offset`，gather 每 entry 只选一次 feature 基址。模块 gather
+6.25/1.22/0.58→5.44/0.88/0.43ms，整引擎 graph 22.2805→21.1702ms；M2/M3 全过，
+138×8 输出逐位一致。见 `dfa_native_layout.md`。
+
 ## 5. 负结果与关闭的路线（同样重要）
 
 ### 5.1 myelin 区 Linear INT8（三剂量判负）
@@ -112,18 +128,29 @@ ReLU epilogue）+ 精度边界 reformat 增量（0.357ms）+ maxpool（0.08ms）
 （ResNet-34 级，conv 仅占 e2e ~10%）下税大于益；conv 占比 >20% 的更大 backbone 或
 Q-fusion 更好的 TRT 版本上才值得重启。
 
-### 5.3 其他
+### 5.3 loc 原生布局（净回归 0.07ms，放弃）
+让插件直接读 `[bs,cams,A,pts,2]` 并删除三处 Transpose/Reshape，模块数值逐位一致，
+但整引擎 graph 22.3244ms vs 基线 22.2575ms。原生布局的相机分段访存抵消了布局链
+收益，路线放弃。
+
+### 5.4 DFA mask 图边（净回归，路线关闭）
+给 Pg 插件加第 6 个 `Where` mask 输入，完整 `Not→Expand→Reshape` 与紧凑
+`Reshape` 两种实现数值都正确，但 graph 分别 24.48/24.35ms。profile 显示插件
+合计只省约 0.40ms，主干 myelin ForeignNode 却 +1.57ms；最终改走无图边的
+locvalid 插件内重算（R9）。
+
+### 5.5 其他
 - fp32 引擎对照 99.16ms（fp16 全图收益 −28ms，早已锁定）；
 - 不用 timing cache 的构建对照 e_fix2nt：71.33 ≈ 71.30（timing cache 只影响构建时间，
   不影响运行时）；
 - 早期 w（softmax 采样权重）INT8：相对误差 19–25%，精度上不可行（见根 README
   BOARD_DEPLOY 四轮记录）。
 
-## 6. 终态延迟分布（22.92ms）
+## 6. 终态延迟分布（21.18ms）
 
 | 桶 | 时间 | 说明 |
 |---|---|---|
-| DFA 聚合 ×3 | 10.67ms | 数据依赖 gather，两小调用 1.8ms |
+| DFA 聚合 ×3 | ~9.05ms | 数据依赖 gather + locvalid + 四尺度原生 feature |
 | myelin ForeignNode ×4 | 5.85ms | anchor/keypoint 编码、投影、weights MLP（含 98MB logits GEMM） |
 | FusedMHA ×2 | 1.60ms | LDS 地板 |
 | backbone+neck conv | ~3.9ms | TRT fp16 融合已做满，int8 净零 |
@@ -158,8 +185,8 @@ ONNX 推送双向 md5；所有后台任务 DONE/FAIL 双 marker 轮询；文本�
 ## 8. 产物谱系（生产链回滚点）
 
 ```
-插件 .so：libdfa_sd.v3.bak → libdfa_sd.v4.bak → libdfa_sd.presumf.bak → libdfa_sd.so（现役 184c79f8…，DFA v5 + FusedMHA v2）
-引　　擎：e_fix2full → e_fix3full_h(5f270db7…) → e_fix3mha(b4853d94…) → e_fix3sumf(407aebb8…，现役 22.92ms)
+插件 .so：libdfa_sd.v3.bak → libdfa_sd.v4.bak → libdfa_sd.presumf.bak → libdfa_sd.pre_locvalid.bak（184c79f8…）→ libdfa_sd.pre_native_feat.bak（7a583f51…）→ libdfa_sd.so（现役 5d2b99d3…，DFA v5 + locvalid + native-feature + FusedMHA v2）
+引　　擎：e_fix2full → e_fix3full_h(5f270db7…) → e_fix3mha(b4853d94…) → e_fix3sumf.pre_native_feat.bak（407aebb8…）→ e_fix3sumf.engine（df90d2c5…，现役 21.18ms）
 ```
 
 逐轮产物 md5 指纹见 `reports/artifacts_manifest.md`。

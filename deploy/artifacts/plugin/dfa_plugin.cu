@@ -649,9 +649,14 @@ __device__ __forceinline__ float pg_sel8h(const __half2* w, int g) {
     return __half2float((g & 1) ? h.y : h.x);
 }
 
+constexpr int PG_MULTI_LOCAL_BITS = 24;  // bs*cams*8192*256 < 2^24 for bs<=2
+__device__ __forceinline__ int pg_pack_multi_off(int level, int local) {
+    return (level << PG_MULTI_LOCAL_BITS) | local;
+}
+
 // ---- K1: plan -------------------------------------------------------------
 // phases A (softmax stats), B (validity bits), B2 (masks+counts), C (emit)
-template <typename LT, bool G8>
+template <typename LT, bool G8, bool LOCVALID, bool MULTI_FEAT>
 __global__ void dfa_pg_plan_kernel(
     Entry* __restrict__ entries,
     int* __restrict__ counts,
@@ -679,8 +684,13 @@ __global__ void dfa_pg_plan_kernel(
     float* s_inv = reinterpret_cast<float*>(smc); smc += G * 4;            // [G] v4: 1/s_s
     float* s_part = reinterpret_cast<float*>(smc); smc += nwarps * G * 2 * 4;
     float* s_ss = reinterpret_cast<float*>(smc); smc += levels * 3 * 4;    // h,w,ssi
-    unsigned short* s_mask = reinterpret_cast<unsigned short*>(smc);       // [pts]
+    unsigned short* s_mask = reinterpret_cast<unsigned short*>(smc);       // [pts] gather guard
     smc += pts * 2;
+    unsigned short* s_valid = nullptr;                                    // [pts] softmax validity
+    if constexpr (LOCVALID) {
+        s_valid = reinterpret_cast<unsigned short*>(smc);
+        smc += pts * 2;
+    }
     smc = reinterpret_cast<char*>((reinterpret_cast<size_t>(smc) + 3) & ~size_t(3));
     unsigned* s_okw = reinterpret_cast<unsigned*>(smc);                    // [nwarps*wpw]
     const int wpw = (S + 31) >> 5;               // u32 words per warp slice
@@ -690,6 +700,36 @@ __global__ void dfa_pg_plan_kernel(
         s_ss[i] = (i % 3 == 0) ? (float)spatial_shape[lv * 2]
                 : (i % 3 == 1) ? (float)spatial_shape[lv * 2 + 1]
                                : (float)scale_start_index[lv];
+    }
+
+    if constexpr (LOCVALID) {
+        // _get_weights masks an out-of-camera logit only when at least one
+        // camera is valid at this point.  If every camera is invalid, all logits
+        // stay finite and still participate in the anchor-level softmax.
+        if (warp == 0) {
+            const unsigned full_mask = (1u << CS) - 1u;
+            for (int pt = lane; pt < pts; pt += 32) {
+                const int n = a * pts + pt;
+                const int row = b * N + n;
+                unsigned guard = 0;
+                for (int cam = 0; cam < cams; ++cam) {
+                    float wv, hv;
+                    if (loc_h != nullptr) {
+                        wv = __half2float(loc_h[(row * cams + cam) * 2]);
+                        hv = __half2float(loc_h[(row * cams + cam) * 2 + 1]);
+                    } else {
+                        wv = loc_f[(row * cams + cam) * 2];
+                        hv = loc_f[(row * cams + cam) * 2 + 1];
+                    }
+                    if (wv > 0.f && wv < 1.f && hv > 0.f && hv < 1.f)
+                        guard |= ((1u << levels) - 1u) << (cam * levels);
+                }
+                s_mask[pt] = (unsigned short)guard;
+                s_valid[pt] = (unsigned short)(guard ? guard : full_mask);
+                counts[row] = __popc(guard);
+            }
+        }
+        __syncthreads();
     }
 
     const LT* lrow = logits + (size_t)(b * A + a) * ISP * G;
@@ -710,6 +750,11 @@ __global__ void dfa_pg_plan_kernel(
         const int i = beg + it + lane;
         bool ok = false;
         if (i < end) {
+            if constexpr (LOCVALID) {
+                const int cs = i / pts;
+                const int pt = i - cs * pts;
+                if (!((s_valid[pt] >> cs) & 1u)) continue;
+            }
             float v[8];
             if (G8) {
                 const char* p = reinterpret_cast<const char*>(lrow) +
@@ -739,8 +784,10 @@ __global__ void dfa_pg_plan_kernel(
                 m[g] = mn;
             }
         }
-        const unsigned bits = __ballot_sync(0xffffffffu, ok);
-        if (lane == 0 && it / 32 < wpw) s_okw[warp * wpw + it / 32] = bits;
+        if constexpr (!LOCVALID) {
+            const unsigned bits = __ballot_sync(0xffffffffu, ok);
+            if (lane == 0 && it / 32 < wpw) s_okw[warp * wpw + it / 32] = bits;
+        }
     }
 #pragma unroll
     for (int g = 0; g < 8; ++g) {
@@ -780,8 +827,9 @@ __global__ void dfa_pg_plan_kernel(
     }
     __syncthreads();
 
-    // ---- phase B2: warp 0 builds per-point masks (AND camera guard) + counts
-    if (warp == 0) {
+    // ---- phase B2 (dense fallback only): masks = finite logits AND camera guard
+    if constexpr (!LOCVALID) {
+        if (warp == 0) {
         for (int pt = lane; pt < pts; pt += 32) {
             const int n = a * pts + pt;
             const int row = b * N + n;
@@ -806,6 +854,7 @@ __global__ void dfa_pg_plan_kernel(
             }
             s_mask[pt] = (unsigned short)mask;
             counts[row] = __popc(mask);
+        }
         }
     }
     __syncthreads();
@@ -853,18 +902,28 @@ __global__ void dfa_pg_plan_kernel(
         const int h_high_ptr_offset = h_low_ptr_offset + h_stride;
         const int w_low_ptr_offset = w_low * w_stride;
         const int w_high_ptr_offset = w_low_ptr_offset + w_stride;
-        const int base = b * cams * hw * C + cam * hw * C + ssi * C;
+        int base = 0;
+        if constexpr (!MULTI_FEAT)
+            base = b * cams * hw * C + cam * hw * C + ssi * C;
 
         float4 wk;
         int4 off;
         wk.x = (h_low >= 0 && w_low >= 0) ? hh * hw2 : 0.f;
-        off.x = (wk.x != 0.f) ? base + h_low_ptr_offset + w_low_ptr_offset : 0;
         wk.y = (h_low >= 0 && w_high <= w - 1) ? hh * lw : 0.f;
-        off.y = (wk.y != 0.f) ? base + h_low_ptr_offset + w_high_ptr_offset : 0;
         wk.z = (h_high <= h - 1 && w_low >= 0) ? lh * hw2 : 0.f;
-        off.z = (wk.z != 0.f) ? base + h_high_ptr_offset + w_low_ptr_offset : 0;
         wk.w = (h_high <= h - 1 && w_high <= w - 1) ? lh * lw : 0.f;
-        off.w = (wk.w != 0.f) ? base + h_high_ptr_offset + w_high_ptr_offset : 0;
+        if constexpr (MULTI_FEAT) {
+            const int multi_base = (b * cams + cam) * h * w * C;
+            off.x = (wk.x != 0.f) ? pg_pack_multi_off(level, multi_base + h_low_ptr_offset + w_low_ptr_offset) : 0;
+            off.y = (wk.y != 0.f) ? pg_pack_multi_off(level, multi_base + h_low_ptr_offset + w_high_ptr_offset) : 0;
+            off.z = (wk.z != 0.f) ? pg_pack_multi_off(level, multi_base + h_high_ptr_offset + w_low_ptr_offset) : 0;
+            off.w = (wk.w != 0.f) ? pg_pack_multi_off(level, multi_base + h_high_ptr_offset + w_high_ptr_offset) : 0;
+        } else {
+            off.x = (wk.x != 0.f) ? base + h_low_ptr_offset + w_low_ptr_offset : 0;
+            off.y = (wk.y != 0.f) ? base + h_low_ptr_offset + w_high_ptr_offset : 0;
+            off.z = (wk.z != 0.f) ? base + h_high_ptr_offset + w_low_ptr_offset : 0;
+            off.w = (wk.w != 0.f) ? base + h_high_ptr_offset + w_high_ptr_offset : 0;
+        }
 
         // group weights: recompute from logits + block softmax stats.
         // v4: division by s_s replaced by multiply with precomputed s_inv
@@ -918,8 +977,22 @@ __global__ void dfa_pg_plan_kernel(
 // (sm_87: 16 SM x 48 warps); SPLIT>1 writes fp32 partials that a tiny
 // deterministic finalize kernel reduces (no atomics -> run-to-run identical).
 // Plan (entries/counts, Entry48) is untouched -- identical stream as v4.
+template <bool MULTI_FEAT>
+__device__ __forceinline__ uint4 pg_load_feat8(
+        const __half* __restrict__ feat, const __half* __restrict__ selected,
+        int off, int c0) {
+    if constexpr (MULTI_FEAT) {
+        const int local = off & ((1 << PG_MULTI_LOCAL_BITS) - 1);
+        return *reinterpret_cast<const uint4*>(selected + local + c0);
+    }
+    return *reinterpret_cast<const uint4*>(feat + off + c0);
+}
+
+template <bool MULTI_FEAT>
 __global__ void dfa_pg_gather_kernel_v5(
     __half* __restrict__ out, const __half* __restrict__ feat,
+    const __half* __restrict__ feat0, const __half* __restrict__ feat1,
+    const __half* __restrict__ feat2, const __half* __restrict__ feat3,
     const Entry* __restrict__ entries, const int* __restrict__ counts,
     float* __restrict__ partial,
     int A, int pts, int SPLIT, int CH, int C, int G, int CS) {
@@ -954,11 +1027,21 @@ __global__ void dfa_pg_gather_kernel_v5(
             const int4 eoff = *reinterpret_cast<const int4*>(&e4[1]);
             const float wg = pg_sel8h(reinterpret_cast<const __half2*>(&e4[2]), g);
             if (wg == 0.f) continue;             // never fires when mask is per-(row,cs)
+            const __half* selected = feat;
+            if constexpr (MULTI_FEAT) {
+                const int packed = eoff.x ? eoff.x : (eoff.y ? eoff.y : (eoff.z ? eoff.z : eoff.w));
+                switch (packed >> PG_MULTI_LOCAL_BITS) {
+                    case 0: selected = feat0; break;
+                    case 1: selected = feat1; break;
+                    case 2: selected = feat2; break;
+                    default: selected = feat3; break;
+                }
+            }
             float s[8];
 #pragma unroll
             for (int i = 0; i < 8; ++i) s[i] = 0.f;
             if (ewk.x != 0.f) {
-                const uint4 u = *reinterpret_cast<const uint4*>(feat + eoff.x + c0);
+                const uint4 u = pg_load_feat8<MULTI_FEAT>(feat, selected, eoff.x, c0);
                 const __half2* h2 = reinterpret_cast<const __half2*>(&u);
 #pragma unroll
                 for (int i = 0; i < 4; ++i) {
@@ -967,7 +1050,7 @@ __global__ void dfa_pg_gather_kernel_v5(
                 }
             }
             if (ewk.y != 0.f) {
-                const uint4 u = *reinterpret_cast<const uint4*>(feat + eoff.y + c0);
+                const uint4 u = pg_load_feat8<MULTI_FEAT>(feat, selected, eoff.y, c0);
                 const __half2* h2 = reinterpret_cast<const __half2*>(&u);
 #pragma unroll
                 for (int i = 0; i < 4; ++i) {
@@ -976,7 +1059,7 @@ __global__ void dfa_pg_gather_kernel_v5(
                 }
             }
             if (ewk.z != 0.f) {
-                const uint4 u = *reinterpret_cast<const uint4*>(feat + eoff.z + c0);
+                const uint4 u = pg_load_feat8<MULTI_FEAT>(feat, selected, eoff.z, c0);
                 const __half2* h2 = reinterpret_cast<const __half2*>(&u);
 #pragma unroll
                 for (int i = 0; i < 4; ++i) {
@@ -985,7 +1068,7 @@ __global__ void dfa_pg_gather_kernel_v5(
                 }
             }
             if (ewk.w != 0.f) {
-                const uint4 u = *reinterpret_cast<const uint4*>(feat + eoff.w + c0);
+                const uint4 u = pg_load_feat8<MULTI_FEAT>(feat, selected, eoff.w, c0);
                 const __half2* h2 = reinterpret_cast<const __half2*>(&u);
 #pragma unroll
                 for (int i = 0; i < 4; ++i) {
@@ -1057,11 +1140,13 @@ static inline size_t pg_workspace_bytes_v5(
            pg_partial_bytes(bs, A, N / A, C);
 }
 
-static inline int pg_smem_bytes(int ISP, int pts, int levels, int G, int nwarps) {
+static inline int pg_smem_bytes(int ISP, int pts, int levels, int G, int nwarps,
+                                bool locvalid) {
     const int S = (ISP + nwarps - 1) / nwarps;
     const int wpw = (S + 31) >> 5;
     size_t bytes = (size_t)(3 * G + 2 * nwarps * G + levels * 3) * 4;   // v4: +s_inv[G]
     bytes += (size_t)pts * 2 + 4;
+    if (locvalid) bytes += (size_t)pts * 2;                               // s_valid[pts]
     bytes += (size_t)nwarps * wpw * 4;
     return (int)bytes;
 }
@@ -1092,27 +1177,101 @@ extern "C" int dfa_pg_plan_cuda(
     const int CS = cams * levels;
     const int ISP = CS * pts;
     const int nwarps = 8;
-    const int smem = pg_smem_bytes(ISP, pts, levels, G, nwarps);
+    const int smem = pg_smem_bytes(ISP, pts, levels, G, nwarps, false);
     dim3 grid(bs * A), block(256);
     if (!logits_is_half) {
         if (G == 8)
-            dfa_pg::dfa_pg_plan_kernel<float, true><<<grid, block, smem, stream>>>(
+            dfa_pg::dfa_pg_plan_kernel<float, true, false, false><<<grid, block, smem, stream>>>(
                 (dfa_pg::Entry*)entries_v, counts, (const float*)logits_v,
                 loc_f, loc_h, spatial_shape, scale_start_index,
                 A, pts, N, cams, levels, G, hw, C, eps);
         else
-            dfa_pg::dfa_pg_plan_kernel<float, false><<<grid, block, smem, stream>>>(
+            dfa_pg::dfa_pg_plan_kernel<float, false, false, false><<<grid, block, smem, stream>>>(
                 (dfa_pg::Entry*)entries_v, counts, (const float*)logits_v,
                 loc_f, loc_h, spatial_shape, scale_start_index,
                 A, pts, N, cams, levels, G, hw, C, eps);
     } else {
         if (G == 8)
-            dfa_pg::dfa_pg_plan_kernel<__half, true><<<grid, block, smem, stream>>>(
+            dfa_pg::dfa_pg_plan_kernel<__half, true, false, false><<<grid, block, smem, stream>>>(
                 (dfa_pg::Entry*)entries_v, counts, (const __half*)logits_v,
                 loc_f, loc_h, spatial_shape, scale_start_index,
                 A, pts, N, cams, levels, G, hw, C, eps);
         else
-            dfa_pg::dfa_pg_plan_kernel<__half, false><<<grid, block, smem, stream>>>(
+            dfa_pg::dfa_pg_plan_kernel<__half, false, false, false><<<grid, block, smem, stream>>>(
+                (dfa_pg::Entry*)entries_v, counts, (const __half*)logits_v,
+                loc_f, loc_h, spatial_shape, scale_start_index,
+                A, pts, N, cams, levels, G, hw, C, eps);
+    }
+    return cudaGetLastError() != cudaSuccess ? 1 : 0;
+}
+
+extern "C" int dfa_pg_plan_cuda_locvalid(
+    void* entries_v, int* counts,
+    const void* logits_v, int logits_is_half,
+    const float* loc_f, const __half* loc_h,
+    const int* spatial_shape, const int* scale_start_index,
+    int bs, int cams, int hw, int C, int levels, int N, int A, int G,
+    float eps, cudaStream_t stream) {
+    const int pts = N / A;
+    const int nwarps = 8;
+    const int smem = pg_smem_bytes(cams * levels * pts, pts, levels, G, nwarps, true);
+    dim3 grid(bs * A), block(256);
+    if (!logits_is_half) {
+        if (G == 8)
+            dfa_pg::dfa_pg_plan_kernel<float, true, true, false><<<grid, block, smem, stream>>>(
+                (dfa_pg::Entry*)entries_v, counts, (const float*)logits_v,
+                loc_f, loc_h, spatial_shape, scale_start_index,
+                A, pts, N, cams, levels, G, hw, C, eps);
+        else
+            dfa_pg::dfa_pg_plan_kernel<float, false, true, false><<<grid, block, smem, stream>>>(
+                (dfa_pg::Entry*)entries_v, counts, (const float*)logits_v,
+                loc_f, loc_h, spatial_shape, scale_start_index,
+                A, pts, N, cams, levels, G, hw, C, eps);
+    } else {
+        if (G == 8)
+            dfa_pg::dfa_pg_plan_kernel<__half, true, true, false><<<grid, block, smem, stream>>>(
+                (dfa_pg::Entry*)entries_v, counts, (const __half*)logits_v,
+                loc_f, loc_h, spatial_shape, scale_start_index,
+                A, pts, N, cams, levels, G, hw, C, eps);
+        else
+            dfa_pg::dfa_pg_plan_kernel<__half, false, true, false><<<grid, block, smem, stream>>>(
+                (dfa_pg::Entry*)entries_v, counts, (const __half*)logits_v,
+                loc_f, loc_h, spatial_shape, scale_start_index,
+                A, pts, N, cams, levels, G, hw, C, eps);
+    }
+    return cudaGetLastError() != cudaSuccess ? 1 : 0;
+}
+
+extern "C" int dfa_pg_plan_cuda_locvalid_multifeat(
+    void* entries_v, int* counts,
+    const void* logits_v, int logits_is_half,
+    const float* loc_f, const __half* loc_h,
+    const int* spatial_shape, const int* scale_start_index,
+    int bs, int cams, int hw, int C, int levels, int N, int A, int G,
+    float eps, cudaStream_t stream) {
+    const int pts = N / A;
+    const int nwarps = 8;
+    const int smem = pg_smem_bytes(cams * levels * pts, pts, levels, G, nwarps, true);
+    dim3 grid(bs * A), block(256);
+    if (!logits_is_half) {
+        if (G == 8)
+            dfa_pg::dfa_pg_plan_kernel<float, true, true, true><<<grid, block, smem, stream>>>(
+                (dfa_pg::Entry*)entries_v, counts, (const float*)logits_v,
+                loc_f, loc_h, spatial_shape, scale_start_index,
+                A, pts, N, cams, levels, G, hw, C, eps);
+        else
+            dfa_pg::dfa_pg_plan_kernel<float, false, true, true><<<grid, block, smem, stream>>>(
+                (dfa_pg::Entry*)entries_v, counts, (const float*)logits_v,
+                loc_f, loc_h, spatial_shape, scale_start_index,
+                A, pts, N, cams, levels, G, hw, C, eps);
+    } else {
+        if (G == 8)
+            dfa_pg::dfa_pg_plan_kernel<__half, true, true, true><<<grid, block, smem, stream>>>(
+                (dfa_pg::Entry*)entries_v, counts, (const __half*)logits_v,
+                loc_f, loc_h, spatial_shape, scale_start_index,
+                A, pts, N, cams, levels, G, hw, C, eps);
+        else
+            dfa_pg::dfa_pg_plan_kernel<__half, false, true, true><<<grid, block, smem, stream>>>(
                 (dfa_pg::Entry*)entries_v, counts, (const __half*)logits_v,
                 loc_f, loc_h, spatial_shape, scale_start_index,
                 A, pts, N, cams, levels, G, hw, C, eps);
@@ -1130,8 +1289,29 @@ extern "C" int dfa_pg_gather_cuda(
     pg_split_calc(A, pts, &SPLIT, &CH);
     const int tasks = bs * A * SPLIT;
     const int grid = (tasks + 7) / 8;
-    dfa_pg::dfa_pg_gather_kernel_v5<<<grid, 256, 0, stream>>>(
-        out, feat, (const dfa_pg::Entry*)entries_v, counts, (float*)partial_v,
+    dfa_pg::dfa_pg_gather_kernel_v5<false><<<grid, 256, 0, stream>>>(
+        out, feat, nullptr, nullptr, nullptr, nullptr,
+        (const dfa_pg::Entry*)entries_v, counts, (float*)partial_v,
+        A, pts, SPLIT, CH, C, G, cams * levels);
+    if (SPLIT > 1)
+        dfa_pg::dfa_pg_gather_finalize_kernel<<<bs * A, C / 2, 0, stream>>>(
+            out, (const float*)partial_v, A, SPLIT, C);
+    return cudaGetLastError() != cudaSuccess ? 1 : 0;
+}
+
+extern "C" int dfa_pg_gather_cuda_multifeat(
+    __half* out, const __half* const* feat,
+    const void* entries_v, const int* counts, void* partial_v,
+    int bs, int C, int G, int cams, int levels, int N, int A,
+    cudaStream_t stream) {
+    const int pts = N / A;
+    int SPLIT, CH;
+    pg_split_calc(A, pts, &SPLIT, &CH);
+    const int tasks = bs * A * SPLIT;
+    const int grid = (tasks + 7) / 8;
+    dfa_pg::dfa_pg_gather_kernel_v5<true><<<grid, 256, 0, stream>>>(
+        out, nullptr, feat[0], feat[1], feat[2], feat[3],
+        (const dfa_pg::Entry*)entries_v, counts, (float*)partial_v,
         A, pts, SPLIT, CH, C, G, cams * levels);
     if (SPLIT > 1)
         dfa_pg::dfa_pg_gather_finalize_kernel<<<bs * A, C / 2, 0, stream>>>(
@@ -1158,6 +1338,48 @@ extern "C" int dfa_pg_forward_cuda(
                          bs, cams, hw, C, levels, N, A, G, eps, stream)) return 1;
     return dfa_pg_gather_cuda(out, feat, entries, counts, partial,
                               bs, C, G, cams, levels, N, A, stream);
+}
+
+extern "C" int dfa_pg_forward_cuda_locvalid(
+    __half* out, const __half* feat,
+    const int* spatial_shape, const int* scale_start_index,
+    const float* loc_f, const __half* loc_h,
+    const void* logits_v, int logits_is_half,
+    void* workspace,
+    int bs, int cams, int hw, int C, int levels, int N, int A, int G,
+    float eps, cudaStream_t stream) {
+    const int rows = bs * N;
+    uint8_t* ws = (uint8_t*)workspace;
+    void* entries = ws;
+    int* counts = (int*)(ws + (size_t)rows * cams * levels * sizeof(dfa_pg::Entry));
+    void* partial = ws + (size_t)rows * cams * levels * sizeof(dfa_pg::Entry) +
+                    (size_t)rows * 4 + 256;
+    if (dfa_pg_plan_cuda_locvalid(entries, counts, logits_v, logits_is_half,
+                                 loc_f, loc_h, spatial_shape, scale_start_index,
+                                 bs, cams, hw, C, levels, N, A, G, eps, stream)) return 1;
+    return dfa_pg_gather_cuda(out, feat, entries, counts, partial,
+                              bs, C, G, cams, levels, N, A, stream);
+}
+
+extern "C" int dfa_pg_forward_cuda_locvalid_multifeat(
+    __half* out, const __half* const* feat,
+    const int* spatial_shape, const int* scale_start_index,
+    const float* loc_f, const __half* loc_h,
+    const void* logits_v, int logits_is_half,
+    void* workspace,
+    int bs, int cams, int hw, int C, int levels, int N, int A, int G,
+    float eps, cudaStream_t stream) {
+    const int rows = bs * N;
+    uint8_t* ws = (uint8_t*)workspace;
+    void* entries = ws;
+    int* counts = (int*)(ws + (size_t)rows * cams * levels * sizeof(dfa_pg::Entry));
+    void* partial = ws + (size_t)rows * cams * levels * sizeof(dfa_pg::Entry) +
+                    (size_t)rows * 4 + 256;
+    if (dfa_pg_plan_cuda_locvalid_multifeat(entries, counts, logits_v, logits_is_half,
+                                           loc_f, loc_h, spatial_shape, scale_start_index,
+                                           bs, cams, hw, C, levels, N, A, G, eps, stream)) return 1;
+    return dfa_pg_gather_cuda_multifeat(out, feat, entries, counts, partial,
+                                        bs, C, G, cams, levels, N, A, stream);
 }
 
 extern "C" size_t dfa_pg_workspace_bytes(int rows, int cams, int levels) {
@@ -1371,11 +1593,11 @@ public:
     nvinfer1::DimsExprs getOutputDimensions(
         int outputIndex, const nvinfer1::DimsExprs* inputs, int nbInputs,
         nvinfer1::IExprBuilder& exprBuilder) noexcept override {
-        (void)outputIndex; (void)nbInputs; (void)exprBuilder;
+        (void)outputIndex; (void)exprBuilder;
         nvinfer1::DimsExprs out{};
         out.nbDims = 3;
         out.d[0] = inputs[0].d[0];                  // bs
-        out.d[1] = inputs[4].d[1];                  // A (per-anchor sum fused in-plugin)
+        out.d[1] = inputs[nbInputs == 5 ? 4 : 7].d[1]; // A
         out.d[2] = inputs[0].d[3];                  // C
         return out;
     }
@@ -1383,18 +1605,32 @@ public:
     bool supportsFormatCombination(
         int pos, const nvinfer1::PluginTensorDesc* inOut, int nbInputs,
         int nbOutputs) noexcept override {
-        // in {feat=0, ss=1, ssi=2, loc=3, logits=4}, out {5}
-        (void)nbInputs; (void)nbOutputs;
-        if (pos == 1 || pos == 2)
-            return inOut[pos].type == nvinfer1::DataType::kINT32 &&
-                   inOut[pos].format == nvinfer1::TensorFormat::kLINEAR;
-        if (pos == 0)  // half-only: fp32 combos forfeit the half gain (A lesson)
-            return inOut[pos].type == nvinfer1::DataType::kHALF &&
-                   inOut[pos].format == nvinfer1::TensorFormat::kLINEAR;
-        if (pos == 3 || pos == 4)
-            return (inOut[pos].type == nvinfer1::DataType::kFLOAT ||
-                    inOut[pos].type == nvinfer1::DataType::kHALF) &&
-                   inOut[pos].format == nvinfer1::TensorFormat::kLINEAR;
+        (void)nbOutputs;
+        if (nbInputs == 5) {
+            // Legacy: {feat=0, ss=1, ssi=2, loc=3, logits=4}
+            if (pos == 1 || pos == 2)
+                return inOut[pos].type == nvinfer1::DataType::kINT32 &&
+                       inOut[pos].format == nvinfer1::TensorFormat::kLINEAR;
+            if (pos == 0)
+                return inOut[pos].type == nvinfer1::DataType::kHALF &&
+                       inOut[pos].format == nvinfer1::TensorFormat::kLINEAR;
+            if (pos == 3 || pos == 4)
+                return (inOut[pos].type == nvinfer1::DataType::kFLOAT ||
+                        inOut[pos].type == nvinfer1::DataType::kHALF) &&
+                       inOut[pos].format == nvinfer1::TensorFormat::kLINEAR;
+        } else {
+            // Native: {feat0..3=0..3, ss=4, ssi=5, loc=6, logits=7}
+            if (pos == 4 || pos == 5)
+                return inOut[pos].type == nvinfer1::DataType::kINT32 &&
+                       inOut[pos].format == nvinfer1::TensorFormat::kLINEAR;
+            if (pos <= 3)
+                return inOut[pos].type == nvinfer1::DataType::kHALF &&
+                       inOut[pos].format == nvinfer1::TensorFormat::kLINEAR;
+            if (pos == 6 || pos == 7)
+                return (inOut[pos].type == nvinfer1::DataType::kFLOAT ||
+                        inOut[pos].type == nvinfer1::DataType::kHALF) &&
+                       inOut[pos].format == nvinfer1::TensorFormat::kLINEAR;
+        }
         // output: HALF (feat is forced HALF)
         return inOut[pos].type == nvinfer1::DataType::kHALF &&
                inOut[pos].format == nvinfer1::TensorFormat::kLINEAR;
@@ -1403,19 +1639,26 @@ public:
     void configurePlugin(
         const nvinfer1::DynamicPluginTensorDesc* in, int nbInputs,
         const nvinfer1::DynamicPluginTensorDesc* out, int nbOutputs) noexcept override {
-        (void)in; (void)nbInputs; (void)out; (void)nbOutputs;
+        (void)in; (void)out; (void)nbOutputs;
+        m_nbInputs = nbInputs;
     }
 
     size_t getWorkspaceSize(
         const nvinfer1::PluginTensorDesc* in, int nbInputs,
         const nvinfer1::PluginTensorDesc* out, int nbOutputs) const noexcept override {
-        (void)nbInputs; (void)out; (void)nbOutputs;
-        const int bs = in[3].dims.d[0];
-        const int N = in[3].dims.d[1];
-        const int A = in[4].dims.d[1];
+        (void)out; (void)nbOutputs;
+        const int bs = in[0].dims.d[0];
         const int cams = in[0].dims.d[1];
-        const int levels = in[1].dims.d[0];
         const int C = in[0].dims.d[3];
+        if (nbInputs == 5) {
+            const int levels = in[1].dims.d[0];
+            const int N = in[3].dims.d[1];
+            const int A = in[4].dims.d[1];
+            return pg_workspace_bytes_v5(bs, N, A, cams, levels, C);
+        }
+        const int levels = in[4].dims.d[0];
+        const int N = in[6].dims.d[1];
+        const int A = in[7].dims.d[1];
         return pg_workspace_bytes_v5(bs, N, A, cams, levels, C);
     }
 
@@ -1423,35 +1666,88 @@ public:
                 const void* const* inputs, void* const* outputs, void* workspace,
                 cudaStream_t stream) noexcept override {
         (void)out;
+        if (m_nbInputs == 5) {
+            const int bs = in[0].dims.d[0];
+            const int cams = in[0].dims.d[1];
+            const int hw = in[0].dims.d[2];
+            const int C = in[0].dims.d[3];
+            const int levels = in[1].dims.d[0];
+            const int N = in[3].dims.d[1];
+            const int A = in[4].dims.d[1];
+            const int G = in[4].dims.d[in[4].dims.nbDims - 1];
+            const int ISP = in[4].dims.d[in[4].dims.nbDims - 2];
+            const int pts = N / A;
+            if (pg_check_geom(A, N, cams, levels, C, G, pts) ||
+                ISP != cams * levels * pts) {
+                fprintf(stderr, "[dfapg] legacy geometry mismatch, ISP=%d\n", ISP);
+                return 1;
+            }
+            return dfa_pg_forward_cuda_locvalid(
+                (__half*)outputs[0], (const __half*)inputs[0],
+                (const int*)inputs[1], (const int*)inputs[2],
+                in[3].type == nvinfer1::DataType::kHALF ? nullptr : (const float*)inputs[3],
+                in[3].type == nvinfer1::DataType::kHALF ? (const __half*)inputs[3] : nullptr,
+                inputs[4], in[4].type == nvinfer1::DataType::kHALF ? 1 : 0,
+                workspace, bs, cams, hw, C, levels, N, A, G,
+                DFA_PG_EPS, stream);
+        }
+        if (m_nbInputs != 8) {
+            fprintf(stderr, "[dfapg] native-feature plugin expects 5 or 8 inputs, got %d\n", m_nbInputs);
+            return 1;
+        }
         static bool pg_probe = false;
         if (!pg_probe) {
             pg_probe = true;
             fprintf(stderr,
-                    "[dfapg] combo feat=%d loc=%d logits=%d out=%d (0=f32 1=half)\n",
-                    (int)in[0].type, (int)in[3].type, (int)in[4].type,
-                    (int)out[0].type);
+                    "[dfapg] combo feat=%d loc=%d logits=%d out=%d levels=%d (0=f32 1=half)\n",
+                    (int)in[0].type, (int)in[6].type, (int)in[7].type,
+                    (int)out[0].type, (int)in[4].dims.d[0]);
         }
         const int bs = in[0].dims.d[0];
         const int cams = in[0].dims.d[1];
-        const int hw = in[0].dims.d[2];
         const int C = in[0].dims.d[3];
-        const int levels = in[1].dims.d[0];
-        const int N = in[3].dims.d[1];
-        const int A = in[4].dims.d[1];
-        const int G = in[4].dims.d[in[4].dims.nbDims - 1];
-        const int ISP = in[4].dims.d[in[4].dims.nbDims - 2];
+        const int levels = in[4].dims.d[0];
+        if (levels != 4) {
+            fprintf(stderr, "[dfapg] native-feature plugin expects 4 levels, got %d\n", levels);
+            return 1;
+        }
+        int hw = 0;
+        for (int l = 0; l < 4; ++l) {
+            if (in[l].dims.nbDims != 4 || in[l].dims.d[0] != bs ||
+                in[l].dims.d[1] != cams || in[l].dims.d[3] != C) {
+                fprintf(stderr, "[dfapg] feature level %d layout mismatch\n", l);
+                return 1;
+            }
+            hw += in[l].dims.d[2];
+            if ((size_t)bs * cams * in[l].dims.d[2] * C >= (size_t(1) << 24)) {
+                fprintf(stderr, "[dfapg] feature level %d exceeds packed-offset range\n", l);
+                return 1;
+            }
+        }
+        if (in[6].dims.nbDims != 4 || in[6].dims.d[0] != bs ||
+            in[6].dims.d[2] != cams || in[6].dims.d[3] != 2) {
+            fprintf(stderr, "[dfapg] loc layout mismatch\n");
+            return 1;
+        }
+        const int N = in[6].dims.d[1];
+        const int A = in[7].dims.d[1];
+        const int G = in[7].dims.d[in[7].dims.nbDims - 1];
+        const int ISP = in[7].dims.d[in[7].dims.nbDims - 2];
         const int pts = N / A;
         if (pg_check_geom(A, N, cams, levels, C, G, pts) ||
             ISP != cams * levels * pts) {
             fprintf(stderr, "[dfapg] geometry mismatch, ISP=%d\n", ISP);
             return 1;
         }
-        return dfa_pg_forward_cuda(
-            (__half*)outputs[0], (const __half*)inputs[0],
-            (const int*)inputs[1], (const int*)inputs[2],
-            in[3].type == nvinfer1::DataType::kHALF ? nullptr : (const float*)inputs[3],
-            in[3].type == nvinfer1::DataType::kHALF ? (const __half*)inputs[3] : nullptr,
-            inputs[4], in[4].type == nvinfer1::DataType::kHALF ? 1 : 0,
+        const __half* feat[4] = {
+            (const __half*)inputs[0], (const __half*)inputs[1],
+            (const __half*)inputs[2], (const __half*)inputs[3]};
+        return dfa_pg_forward_cuda_locvalid_multifeat(
+            (__half*)outputs[0], feat,
+            (const int*)inputs[4], (const int*)inputs[5],
+            in[6].type == nvinfer1::DataType::kHALF ? nullptr : (const float*)inputs[6],
+            in[6].type == nvinfer1::DataType::kHALF ? (const __half*)inputs[6] : nullptr,
+            inputs[7], in[7].type == nvinfer1::DataType::kHALF ? 1 : 0,
             workspace, bs, cams, hw, C, levels, N, A, G,
             DFA_PG_EPS, stream);
     }
@@ -1479,6 +1775,7 @@ public:
 
 private:
     std::string m_ns;
+    int m_nbInputs = 0;
 };
 
 class DeformableAggregationPgPluginCreator : public nvinfer1::IPluginCreator {

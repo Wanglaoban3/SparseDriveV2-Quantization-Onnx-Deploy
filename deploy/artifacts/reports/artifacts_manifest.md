@@ -252,3 +252,44 @@ myelin 对量化 GEMM 区域重规划（非 reformat）。
   （TRT 以源节点命名融合组，e_sd2 同款）；精确对账 int8 conv 2.296→1.636ms
   （−0.660，−29%）被 act-Q 0.448 + reformat 增量 0.357 + maxpool 0.08 抵消
   （+0.225 ≈ 实测 +0.223），e2e 22.9025 vs 22.916 净零。生产维持 e_fix3sumf。
+
+## 续廿三（2026-11-28）：DFA locvalid 稀疏 plan（22.92 → 22.27ms）
+
+| 产物 | md5 | 说明 |
+|---|---|---|
+| deploy/artifacts/plugin/dfa_plugin.cu | a5c8955dd59d7cdc73995e788dbbac63 | 现役源码：DFA v5 + locvalid plan + FusedMHA v2 |
+| deploy/artifacts/plugin/dfa_plugin.cu.bak_pre_locvalid | bd772758df2b95f2b81959b3026a6360 | 回滚源码：locvalid 前版本 |
+| deploy/artifacts/plugin/dfa_bench_locvalid.cu | 73693ef0d54b529d461976c2d5b224f7 | 三几何 dense/locvalid 逐位对拍 bench |
+| 板 /usr/local/lib/libdfa_sd.so | 7a583f51a98d240712df872da445546e | **现役生产 .so** |
+| 板 /usr/local/lib/libdfa_sd.pre_locvalid.bak | 184c79f8595984ff9092b9e1b5de6333 | 回滚 .so：DFA v5 + FusedMHA v2 |
+| 板 /opt/m0/sd2/engine/e_fix3sumf.engine | 407aebb874d47e277858aa0e70f1280f | 引擎不变 |
+| deploy/artifacts/reports/dfa_locvalid.md | 0f307e9c1f45283137c1288f5f484fad | R9 战报、负结果与回滚 |
+| deploy/artifacts/reports/m2_align_locvalid.json | 50c4ffef5156df06a666a0ae16031e2c | M2 ALL PASS；与 sumf 基线 md5 相同 |
+| deploy/artifacts/reports/m3_board_pdms_locvalid.json | 6c3a08ee6c1a45fdf539ffe307576f3d | M3 PDMS 0.7476879659986096，Δ=0 |
+| deploy/artifacts/reports/m3_board_pdms_locvalid.csv | c0bdb6d72c28e620203ddb4741d6a066 | 138 场景逐字段与 sumf 基线一致 |
+| deploy/add_dfa_valid_mask.py | 87972205755ccf5a2726e39c88acee51 | mask 图边负结果复现脚本（路线关闭） |
+
+e2e：22.9027→22.2743ms（同引擎 graph，−0.6284ms）；最终生产 100-iters graph
+22.2635ms。M3 138×8=1104 个输出文件逐位一致；战绩线 71.30→22.27（−68.7%）。
+
+## 续廿四（2026-11-29）：DFA feature 多尺度原生布局（22.27 → 21.18ms）
+
+| 产物 | md5 | 说明 |
+|---|---|---|
+| deploy/artifacts/plugin/dfa_plugin.cu | 0141a30ced565bf3c8fc173e42cdf399 | 现役源码：locvalid + native-feature + FusedMHA v2，兼容旧 5 输入 Pg |
+| deploy/artifacts/plugin/dfa_plugin.cu.bak_pre_native_feat | a5c8955dd59d7cdc73995e788dbbac63 | 回滚源码：native-feature 前版本 |
+| deploy/artifacts/plugin/dfa_bench_native_feat.cu | f23e9991f8feb116a0772f548219250e | 三几何 dense/native-feature 对拍 bench |
+| deploy/artifacts/sparsedrive_fp16_graph_native_feat.onnx | 2e425819f455f8b28c2cb13407de8108 | 四个 level 直接进 Pg，删除 Concat/Cast |
+| deploy/make_graph_native_feat.py | 73286c2af7cd5b89121c5d0ae4fc48a6 | native-feature 图手术脚本 |
+| deploy/make_graph_native_loc.py | 2774c084c47a734f8bc2d4e2506b5c41 | loc 原生布局负结果脚本 |
+| 板 /usr/local/lib/libdfa_sd.so | 5d2b99d3998a34f27db8ee4b58f370bc | **现役生产 .so** |
+| 板 /usr/local/lib/libdfa_sd.pre_native_feat.bak | 7a583f51a98d240712df872da445546e | 回滚 .so：locvalid 版 |
+| 板 /opt/m0/sd2/engine/e_fix3sumf.engine | df90d2c58559a4c80ac7c09fffcff1b9 | **现役生产引擎** |
+| 板 /opt/m0/sd2/engine/e_fix3sumf.pre_native_feat.bak | 407aebb874d47e277858aa0e70f1280f | 回滚引擎：locvalid 版 |
+| deploy/artifacts/reports/dfa_native_layout.md | 04eea990b4d19e75b98a19bde9900e9e | R10 战报；loc 原生布局负结果 |
+| deploy/artifacts/reports/m2_align_native_feat.json | 50c4ffef5156df06a666a0ae16031e2c | M2 ALL PASS；与基线 md5 相同 |
+| deploy/artifacts/reports/m3_board_pdms_native_feat.json | 6c3a08ee6c1a45fdf539ffe307576f3d | M3 PDMS 0.7476879659986096，Δ=0 |
+| deploy/artifacts/reports/m3_board_pdms_native_feat.csv | c0bdb6d72c28e620203ddb4741d6a066 | 138 场景逐字段与基线一致 |
+
+e2e：22.2805→21.1702ms（graph，−1.1103ms）；最终生产 100-iters graph 21.1846ms。
+M3 138×8=1104 个输出文件逐位一致；战绩线 71.30→21.18（−70.3%）。

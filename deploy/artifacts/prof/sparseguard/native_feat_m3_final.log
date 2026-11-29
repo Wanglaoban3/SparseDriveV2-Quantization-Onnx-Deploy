@@ -1,0 +1,829 @@
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 22.227 ms
+MEAN 22.227 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/0110efb6cf705692
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 22.4415 ms
+MEAN 22.4415 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/02e78191bf845092
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 22.2183 ms
+MEAN 22.2183 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/03cf8e8ed0915fe1
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 22.327 ms
+MEAN 22.327 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/058e86bcd61a50f9
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 22.3577 ms
+MEAN 22.3577 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/08f8db733c8a5384
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 22.4466 ms
+MEAN 22.4466 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/0979d00e06e75df7
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 22.1738 ms
+MEAN 22.1738 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/0a582aacb7e8549e
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 32.8086 ms
+MEAN 32.8086 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/0b5abd8495525a60
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 31.6354 ms
+MEAN 31.6354 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/0c0203540b165628
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 22.2943 ms
+MEAN 22.2943 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/0cc018e52b5553c8
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 22.4416 ms
+MEAN 22.4416 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/0f7b2eac06fb583b
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 22.3813 ms
+MEAN 22.3813 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/100e1f418c6156a2
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 22.4038 ms
+MEAN 22.4038 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/10f1519622fb557e
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 22.2567 ms
+MEAN 22.2567 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/1128ab6e43675ebb
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 22.2808 ms
+MEAN 22.2808 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/159d4fb387015d29
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 36.188 ms
+MEAN 36.188 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/16f658e44f615c4d
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 33.013 ms
+MEAN 33.013 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/17f8c53191765031
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 22.059 ms
+MEAN 22.059 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/182af302b08b5c94
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 22.3553 ms
+MEAN 22.3553 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/1906410e9fea5257
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 22.3192 ms
+MEAN 22.3192 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/1a76367220495a43
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 22.5579 ms
+MEAN 22.5579 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/1c922a7f96245491
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 22.1752 ms
+MEAN 22.1752 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/1fdb499ee06d5afe
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 28.5992 ms
+MEAN 28.5992 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/201be20f235e537c
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 33.0836 ms
+MEAN 33.0836 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/203d0a6cad805900
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 28.3166 ms
+MEAN 28.3166 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/239a36414ce551de
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 22.218 ms
+MEAN 22.218 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/27068d25a6ec5544
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 22.1508 ms
+MEAN 22.1508 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/28bd4bc16c6c59ba
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 22.2852 ms
+MEAN 22.2852 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/28d4e8d52f6959fa
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 22.1743 ms
+MEAN 22.1743 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/28d60c4ce7af52cb
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 22.3208 ms
+MEAN 22.3208 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/2a2dc7fa004952bb
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 22.2934 ms
+MEAN 22.2934 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/2a56e59564ab5860
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 22.395 ms
+MEAN 22.395 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/2aad3418f5ef515b
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 22.4082 ms
+MEAN 22.4082 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/3010009fcb295507
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 22.3563 ms
+MEAN 22.3563 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/31f1c6fc84cd5d9c
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 22.2299 ms
+MEAN 22.2299 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/3284cd057b4e5c4c
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 22.1815 ms
+MEAN 22.1815 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/34369dd45b885ef6
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 22.3444 ms
+MEAN 22.3444 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/34df25d21e8b5715
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 22.1951 ms
+MEAN 22.1951 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/3a153391e4a358d9
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 22.4093 ms
+MEAN 22.4093 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/3a61d7ced3ca590d
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 22.1211 ms
+MEAN 22.1211 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/3abe90ea4f655478
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 22.2938 ms
+MEAN 22.2938 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/3b33d44fb39a530b
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 22.3511 ms
+MEAN 22.3511 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/3d2120dc97445f8a
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 28.2981 ms
+MEAN 28.2981 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/463b77413b1f5db6
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 22.7121 ms
+MEAN 22.7121 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/47688f8dcf9d547f
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 24.4534 ms
+MEAN 24.4534 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/47e024696bf85a8b
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 22.1852 ms
+MEAN 22.1852 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/47e15d0bf9795210
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 22.3896 ms
+MEAN 22.3896 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/4a6d03cb04695889
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 22.8193 ms
+MEAN 22.8193 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/4e97cb2d92db5830
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 23.09 ms
+MEAN 23.09 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/4fd0254ab4115427
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 22.2029 ms
+MEAN 22.2029 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/506df6f5f2c35944
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 22.1778 ms
+MEAN 22.1778 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/52aa8f890b735f6b
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 22.4367 ms
+MEAN 22.4367 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/52d2f017fb1558b1
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 22.2078 ms
+MEAN 22.2078 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/54e89a77ee135c04
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 27.9668 ms
+MEAN 27.9668 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/56df00e642b45ea5
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 31.3888 ms
+MEAN 31.3888 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/588d51c738d551d0
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 31.0705 ms
+MEAN 31.0705 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/5e5bee6716b357f0
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 28.9976 ms
+MEAN 28.9976 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/61c8cb492eaf56da
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 22.3124 ms
+MEAN 22.3124 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/62eb6216a6425da9
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 30.5554 ms
+MEAN 30.5554 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/637e0946539456ce
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 32.5045 ms
+MEAN 32.5045 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/699be6da6ef255c6
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 29.4379 ms
+MEAN 29.4379 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/6bf4ad74da62568e
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 28.7613 ms
+MEAN 28.7613 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/6c8d443a20da50db
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 31.0711 ms
+MEAN 31.0711 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/6df1e30977785789
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 23.8243 ms
+MEAN 23.8243 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/6fe976540ad75957
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 28.3435 ms
+MEAN 28.3435 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/71a3391d74045a10
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 25.223 ms
+MEAN 25.223 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/734d1c50b9ec5327
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 39.6108 ms
+MEAN 39.6108 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/784c025d66de5ceb
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 39.7802 ms
+MEAN 39.7802 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/78bfd347670158a2
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 27.0648 ms
+MEAN 27.0648 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/7be91f052cec5ed4
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 26.8321 ms
+MEAN 26.8321 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/7c70365a01645f16
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 32.786 ms
+MEAN 32.786 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/7cce486251cc5774
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 24.0589 ms
+MEAN 24.0589 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/803569f800575929
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 29.9126 ms
+MEAN 29.9126 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/80cbb31664715d6c
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 27.1834 ms
+MEAN 27.1834 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/8111edd783655ec5
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 26.7378 ms
+MEAN 26.7378 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/82615fcbb4d75b53
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 22.285 ms
+MEAN 22.285 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/83f2abebb7775f3e
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 26.8067 ms
+MEAN 26.8067 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/860bb408ee8a559b
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 46.882 ms
+MEAN 46.882 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/88d08f76270d5e37
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 25.3827 ms
+MEAN 25.3827 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/88e02056dde15d41
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 29.7504 ms
+MEAN 29.7504 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/8f58e126b1d35abe
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 30.7823 ms
+MEAN 30.7823 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/916e6f64dd5c5cf5
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 22.454 ms
+MEAN 22.454 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/91ce5224c5315c73
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 33.0784 ms
+MEAN 33.0784 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/92b7fb405f2f5ccf
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 22.515 ms
+MEAN 22.515 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/9352f44f6db657df
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 26.2486 ms
+MEAN 26.2486 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/9438eab530575244
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 29.4786 ms
+MEAN 29.4786 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/99551be60459573c
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 28.6669 ms
+MEAN 28.6669 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/9a5420ab54295c1f
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 31.1088 ms
+MEAN 31.1088 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/9b3dea7c20c75987
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 30.7651 ms
+MEAN 30.7651 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/9b655d2471cb531b
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 22.4198 ms
+MEAN 22.4198 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/9bc4c16fd9db56ff
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 22.6536 ms
+MEAN 22.6536 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/9f37b5755d545c9b
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 25.1794 ms
+MEAN 25.1794 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/9f576445d12a5b52
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 35.5485 ms
+MEAN 35.5485 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/a0ff0dff8e5d512f
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 23.9928 ms
+MEAN 23.9928 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/a4e743d34ef058c5
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 23.5906 ms
+MEAN 23.5906 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/a5c9bcab52165145
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 27.332 ms
+MEAN 27.332 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/a68ae46331e55394
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 25.7896 ms
+MEAN 25.7896 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/aa1a71ec906c5f59
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 30.7168 ms
+MEAN 30.7168 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/aa96f52b95b155e7
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 26.3144 ms
+MEAN 26.3144 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/ab0473e852235c3a
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 27.9027 ms
+MEAN 27.9027 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/ab24fa43b3d95568
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 29.7809 ms
+MEAN 29.7809 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/ad69184f0e215af6
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 31.8948 ms
+MEAN 31.8948 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/aea085dd82275daf
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 22.4528 ms
+MEAN 22.4528 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/b101cf0ddd475e3d
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 26.5288 ms
+MEAN 26.5288 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/b1e97fd2ea285d1c
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 27.1093 ms
+MEAN 27.1093 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/b367643a70e250b9
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 27.5259 ms
+MEAN 27.5259 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/bdcc70c45a095f1c
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 27.7235 ms
+MEAN 27.7235 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/c0ee4f794af35185
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 30.07 ms
+MEAN 30.07 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/c59249f6dc3d5956
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 34.7898 ms
+MEAN 34.7898 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/c89573b25c8d57ac
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 30.6261 ms
+MEAN 30.6261 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/ca9e7281adce5212
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 25.4027 ms
+MEAN 25.4027 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/cc74fd0beab35567
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 42.1363 ms
+MEAN 42.1363 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/d19a23f6a5385fa0
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 31.2084 ms
+MEAN 31.2084 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/d33b915d4e1b5c29
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 22.3522 ms
+MEAN 22.3522 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/d38905854e5f55a3
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 32.091 ms
+MEAN 32.091 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/d3d4ab678d335a44
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 28.1064 ms
+MEAN 28.1064 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/d890673e042a5399
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 27.0778 ms
+MEAN 27.0778 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/d8f6ccef2f895d6c
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 32.1403 ms
+MEAN 32.1403 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/d9816222a1f5591e
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 39.696 ms
+MEAN 39.696 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/d998f63bce8a512e
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 30.9485 ms
+MEAN 30.9485 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/da4ae3a1eb125028
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 22.1899 ms
+MEAN 22.1899 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/dbb7594c1f47598d
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 46.8365 ms
+MEAN 46.8365 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/ddcc59d0bbae5c17
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 46.8245 ms
+MEAN 46.8245 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/ddfbc4edaaae53b5
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 23.9587 ms
+MEAN 23.9587 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/de7019f0af025036
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 27.2484 ms
+MEAN 27.2484 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/df51e1fc27e254b6
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 29.4766 ms
+MEAN 29.4766 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/e36a86d0bbdb56d1
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 22.236 ms
+MEAN 22.236 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/e5f8dfb583be51bf
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 22.156 ms
+MEAN 22.156 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/ea422842e0e655b3
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 27.1407 ms
+MEAN 27.1407 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/ed7a5232dc7c5008
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 29.1048 ms
+MEAN 29.1048 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/edd3855723a15baa
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 28.0506 ms
+MEAN 28.0506 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/efd0c9d43d9f5027
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 26.1869 ms
+MEAN 26.1869 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/eff101b2b3ea514d
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 26.0026 ms
+MEAN 26.0026 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/f0ac2804298b564f
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 44.7147 ms
+MEAN 44.7147 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/f328205fbdc05912
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 22.3873 ms
+MEAN 22.3873 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/f796c5d79b9d5775
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 22.3472 ms
+MEAN 22.3472 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/f8055a08fd195ca3
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 25.8529 ms
+MEAN 25.8529 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/f839f8d2874c5268
+[dfapg] combo feat=1 loc=1 logits=1 out=1 levels=4 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf_native_feat.engine IO 12
+iter 0: 25.8806 ms
+MEAN 25.8806 ms over 1 iters
+dumped 8 outputs to /opt/m0/sd2/outs/native_feat138_final/fe4adf695f83508a
+scenes=138

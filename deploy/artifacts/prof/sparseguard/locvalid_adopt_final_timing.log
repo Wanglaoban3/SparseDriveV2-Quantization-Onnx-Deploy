@@ -1,0 +1,7 @@
+[dfapg] combo feat=1 loc=1 logits=1 out=1 (0=f32 1=half)
+manifest inputs: 4
+== engine 0 /opt/m0/sd2/engine/e_fix3sumf.engine IO 12
+iter 0: 23.1929 ms
+MEAN 23.1865 ms over 100 iters
+graph iter 0: 22.4067 ms
+MEAN 22.2635 ms over 100 iters (graph)

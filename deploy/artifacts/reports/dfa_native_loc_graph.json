@@ -1,0 +1,63 @@
+{
+  "src": "deploy\\artifacts\\sparsedrive_fp16_graph_fix3_sumf.onnx",
+  "dst": "deploy\\artifacts\\sparsedrive_fp16_graph_native_loc.onnx",
+  "sites": [
+    {
+      "dfa": "/model/_trajectory_head/decoder/layers.0/p_deform_model/DeformableAggregation",
+      "old_loc": "/model/_trajectory_head/decoder/layers.0/p_deform_model/Reshape_4_output_0",
+      "native_loc": "/model/_trajectory_head/decoder/layers.0/p_deform_model/Div_1_output_0",
+      "native_shape": [
+        1,
+        3,
+        1024,
+        500,
+        2
+      ],
+      "removed_nodes": [
+        "/model/_trajectory_head/decoder/layers.0/p_deform_model/Transpose_1",
+        "/model/_trajectory_head/decoder/layers.0/p_deform_model/Reshape_4"
+      ]
+    },
+    {
+      "dfa": "/model/_trajectory_head/decoder/layers.1/p_deform_model/DeformableAggregation",
+      "old_loc": "/model/_trajectory_head/decoder/layers.1/p_deform_model/Reshape_4_output_0",
+      "native_loc": "/model/_trajectory_head/decoder/layers.1/p_deform_model/Div_1_output_0",
+      "native_shape": [
+        1,
+        3,
+        128,
+        500,
+        2
+      ],
+      "removed_nodes": [
+        "/model/_trajectory_head/decoder/layers.1/p_deform_model/Transpose_1",
+        "/model/_trajectory_head/decoder/layers.1/p_deform_model/Reshape_4"
+      ]
+    },
+    {
+      "dfa": "/model/_trajectory_head/decoder/layers.1/t_deform_model/DeformableAggregation",
+      "old_loc": "/model/_trajectory_head/decoder/layers.1/t_deform_model/Reshape_4_output_0",
+      "native_loc": "/model/_trajectory_head/decoder/layers.1/t_deform_model/Div_1_output_0",
+      "native_shape": [
+        1,
+        3,
+        400,
+        80,
+        2
+      ],
+      "removed_nodes": [
+        "/model/_trajectory_head/decoder/layers.1/t_deform_model/Transpose_1",
+        "/model/_trajectory_head/decoder/layers.1/t_deform_model/Reshape_4"
+      ]
+    }
+  ],
+  "removed_nodes": [
+    "/model/_trajectory_head/decoder/layers.0/p_deform_model/Reshape_4",
+    "/model/_trajectory_head/decoder/layers.1/p_deform_model/Reshape_4",
+    "/model/_trajectory_head/decoder/layers.1/t_deform_model/Reshape_4",
+    "/model/_trajectory_head/decoder/layers.0/p_deform_model/Transpose_1",
+    "/model/_trajectory_head/decoder/layers.1/p_deform_model/Transpose_1",
+    "/model/_trajectory_head/decoder/layers.1/t_deform_model/Transpose_1"
+  ],
+  "public_io_unchanged": true
+}

@@ -1,0 +1,54 @@
+{
+  "src": "deploy\\artifacts\\sparsedrive_fp16_graph_fix3_sumf.onnx",
+  "dst": "deploy\\artifacts\\sparsedrive_fp16_graph_native_feat.onnx",
+  "sites": [
+    {
+      "dfa": "/model/_trajectory_head/decoder/layers.0/p_deform_model/DeformableAggregation",
+      "old_feat": "/model/_trajectory_head/decoder/layers.0/Concat_4_output_0",
+      "levels": [
+        "/model/_trajectory_head/decoder/layers.0/Transpose_output_0",
+        "/model/_trajectory_head/decoder/layers.0/Transpose_1_output_0",
+        "/model/_trajectory_head/decoder/layers.0/Transpose_2_output_0",
+        "/model/_trajectory_head/decoder/layers.0/Transpose_3_output_0"
+      ],
+      "removed_candidates": [
+        "/model/_trajectory_head/decoder/layers.0/Concat_4"
+      ]
+    },
+    {
+      "dfa": "/model/_trajectory_head/decoder/layers.1/p_deform_model/DeformableAggregation",
+      "old_feat": "/model/_trajectory_head/decoder/layers.0/Concat_4_output_0",
+      "levels": [
+        "/model/_trajectory_head/decoder/layers.0/Transpose_output_0",
+        "/model/_trajectory_head/decoder/layers.0/Transpose_1_output_0",
+        "/model/_trajectory_head/decoder/layers.0/Transpose_2_output_0",
+        "/model/_trajectory_head/decoder/layers.0/Transpose_3_output_0"
+      ],
+      "removed_candidates": [
+        "/model/_trajectory_head/decoder/layers.0/p_deform_model/Cast_9",
+        "/model/_trajectory_head/decoder/layers.0/Concat_4"
+      ]
+    },
+    {
+      "dfa": "/model/_trajectory_head/decoder/layers.1/t_deform_model/DeformableAggregation",
+      "old_feat": "/model/_trajectory_head/decoder/layers.0/Concat_4_output_0",
+      "levels": [
+        "/model/_trajectory_head/decoder/layers.0/Transpose_output_0",
+        "/model/_trajectory_head/decoder/layers.0/Transpose_1_output_0",
+        "/model/_trajectory_head/decoder/layers.0/Transpose_2_output_0",
+        "/model/_trajectory_head/decoder/layers.0/Transpose_3_output_0"
+      ],
+      "removed_candidates": [
+        "/model/_trajectory_head/decoder/layers.1/p_deform_model/Cast_9",
+        "/model/_trajectory_head/decoder/layers.0/p_deform_model/Cast_9",
+        "/model/_trajectory_head/decoder/layers.0/Concat_4"
+      ]
+    }
+  ],
+  "removed_nodes": [
+    "/model/_trajectory_head/decoder/layers.1/p_deform_model/Cast_9",
+    "/model/_trajectory_head/decoder/layers.0/p_deform_model/Cast_9",
+    "/model/_trajectory_head/decoder/layers.0/Concat_4"
+  ],
+  "public_io_unchanged": true
+}

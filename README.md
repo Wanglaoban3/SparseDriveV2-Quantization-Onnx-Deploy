@@ -169,9 +169,9 @@ python deploy/artifacts/build_engine.py \
 M2 dump / M3 场景评测；凭据仅经 `BOARD_HOST` / `BOARD_PASS` 环境变量注入，不入库）。
 engine 编译与实测需在 Linux + CUDA 目标设备完成，全流程脚本仓库内齐备。
 
-## 板端延迟优化（71.30 → 22.92 ms，−67.9%）
+## 板端延迟优化（71.30 → 21.18 ms，−70.3%）
 
-量化交付之后，在 Orin（sm_87）+ TensorRT 8.6.1.2 上完成了 8 轮门禁化延迟优化
+量化交付之后，在 Orin（sm_87）+ TensorRT 8.6.1.2 上完成了 10 轮门禁化延迟优化
 （fp16 图手术 + 自研 DFA/MHA CUDA 插件；每轮须过 M2 逐样本精度门禁与 M3 端到端
 PDMS 门禁才转正，逐场景证据全部留档）：
 
@@ -186,10 +186,14 @@ PDMS 门禁才转正，逐场景证据全部留档）：
 | 6 | FusedMHA v1（7 块注意力链 → 单插件 kernel） | 32.67 | −1.58 |
 | 7 | FusedMHA v2（flash-tile，smem K/V 双缓冲） | 29.68 | −2.99 |
 | 8 | sumfusion v5（anchor 求和入核，消 262MB ReduceSum 往返） | 22.92 | −6.76 |
+| 9 | locvalid（插件内精确重算 softmax validity，稀疏读 `-inf` logits） | 22.27 | −0.63 |
+| 10 | native-feature（四尺度直接进 DFA，打包 level+局部 offset） | 21.18 | −1.11 |
 
 负结果同样留档：myelin 区 Linear INT8 三剂量判负（E1 +4.16ms，归因 myelin 对
 QDQ 区域重规划）；backbone INT8 净零（int8 conv −0.660ms 被量化税 +0.885ms 抵消，
-逐 conv 对账与实测分毫吻合，并澄清"融合组名 ≠ 未折叠"的判坑）。
+逐 conv 对账与实测分毫吻合，并澄清"融合组名 ≠ 未折叠"的判坑）；DFA 额外
+mask 图边诱发 myelin 重规划（+1.57ms），改走无图边的 locvalid 插件内重算；loc 原生
+布局因相机分段访存净回归 0.07ms 而放弃，feature 多尺度原生布局转正。
 完整战役记录（环境与设备 / 门禁协议 / 逐轮详情 / 工具链 / 回滚谱系）见
 [`deploy/artifacts/reports/BOARD_OPTIMIZE.md`](deploy/artifacts/reports/BOARD_OPTIMIZE.md)；
 剩余优化方向与不建议再投入的路线见

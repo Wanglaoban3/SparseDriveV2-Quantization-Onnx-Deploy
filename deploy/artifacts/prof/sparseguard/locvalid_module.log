@@ -1,0 +1,125 @@
+[dev] Orin SMs=16 L2=4MB
+==== case A: A=1024 pts=500 N=512000 (expect SPLIT from A)
+[D2] row18 g=0 v=1.3213e+00 stat_m=4.902 stat_s=5.425e+01 wgd=5.1328e-04 half=0x1034
+[D2] row18 g=1 v=2.7363e+00 stat_m=4.500 stat_s=7.910e+01 wgd=2.1671e-03 half=0x1870
+[D2] row18 g=2 v=-3.2043e-03 stat_m=4.699 stat_s=6.321e+01 wgd=1.4355e-04 half=0x08b4
+[D2] row18 g=3 v=2.4199e+00 stat_m=5.145 stat_s=4.424e+01 wgd=1.4822e-03 half=0x1612
+[Q ] ent_ref[18].wk.x=1.640625e-01 wg hex=18701034 161208b4 01e20c87 091b0826
+[Q ] stat a0: m0=4.902 m1=4.500 s0=5.425e+01 s1=7.910e+01
+[Q ] masks[18]=0x0f00 masks[0]=0x0000 masks[1]=0x0000
+[Q ] a0 cs=0 pt=18 lg0=0000c60f lg1=000039aa (inf=00)
+[Q ] a0 cs=1 pt=18 lg0=0000fc00 lg1=0000fc00 (inf=11)
+[Q ] a0 cs=2 pt=18 lg0=0000fc00 lg1=0000fc00 (inf=11)
+[Q ] a0 cs=3 pt=18 lg0=0000fc00 lg1=0000fc00 (inf=11)
+[Q ] a0 cs=4 pt=18 lg0=0000fc00 lg1=0000fc00 (inf=11)
+[Q ] a0 cs=5 pt=18 lg0=0000fc00 lg1=0000fc00 (inf=11)
+[Q ] a0 cs=6 pt=18 lg0=0000fc00 lg1=0000fc00 (inf=11)
+[Q ] a0 cs=7 pt=18 lg0=0000fc00 lg1=0000fc00 (inf=11)
+[Q ] a0 cs=8 pt=18 lg0=0000b8ad lg1=00003c3e (inf=00)
+[Q ] a0 cs=9 pt=18 lg0=0000fc00 lg1=0000fc00 (inf=11)
+[Q ] a0 cs=10 pt=18 lg0=0000fc00 lg1=0000fc00 (inf=11)
+[Q ] a0 cs=11 pt=18 lg0=0000fc00 lg1=0000fc00 (inf=11)
+[Q ] ent_ref[0] wg=00000000 00000000 00000000 00000000
+[Q ] ent_ref[1] wg=00000000 00000000 00000000 00000000
+[Q ] ent_ref[2] wg=00000000 00000000 00000000 00000000
+[Q ] ent_ref[500] wg=00000000 00000000 00000000 00000000
+[Q ] ent_ref[501] wg=00000000 00000000 00000000 00000000
+[g ] SPLIT=1 CH=500 warps=1024
+[AB] dense-vs-locvalid output: IDENTICAL
+[AB] dense counts mismatch rows = 0 / 512000
+[AB] dense-vs-locvalid valid entries: bad=0 / 192000
+[S1] counts mismatch rows = 0 / 512000
+[V ] valid entries = 1976236 / 6144000 (32.17%)
+[T4] plan_dense =    2.687 ms plan_locvalid =    2.166 ms speedup = 1.240x
+[D ] determinism: IDENTICAL
+[H ] output_hash=51fbffc8efb05d28
+[Q ] max|got|=2.5171e-01 got[a0][0..3]=9.8801e-03 4.7607e-02 1.8402e-02 -1.3634e-02
+[S5] out[A,C] vs host fp32 anchor-sum: max_abs=4.2722e-05 max_rel=1.079e-03 viol=0/8192
+[F ] device-vs-replica VALID slots (rows<16000): bad=87 first=(row 168 slot 2)
+[F ] row 168 slot 2 (cnt=4) DEV wk=(3.405762e-01,1.098633e-02,6.281738e-01,2.026367e-02) off=(5468672,5468928,5476864,5477120) wg=012805bc 0a381df6 01ae1233 0a980029
+[F ]                              HOS wk=(3.405762e-01,1.098633e-02,6.281738e-01,2.026367e-02) off=(5468672,5468928,5476864,5477120) wg=012805bb 0a381df6 01ae1233 0a980029
+[F ] kernel check vs DEVICE entries: max|dev-host(devent)|=4.2722e-05 (a=29 ch=0)
+[T5] gather_v5 =    6.248 ms
+==== case B: A=128 pts=500 N=64000 (expect SPLIT from A)
+[D2] row18 g=0 v=1.3213e+00 stat_m=4.902 stat_s=5.425e+01 wgd=5.1328e-04 half=0x1034
+[D2] row18 g=1 v=2.7363e+00 stat_m=4.500 stat_s=7.910e+01 wgd=2.1671e-03 half=0x1870
+[D2] row18 g=2 v=-3.2043e-03 stat_m=4.699 stat_s=6.321e+01 wgd=1.4355e-04 half=0x08b4
+[D2] row18 g=3 v=2.4199e+00 stat_m=5.145 stat_s=4.424e+01 wgd=1.4822e-03 half=0x1612
+[Q ] ent_ref[18].wk.x=1.640625e-01 wg hex=18701034 161208b4 01e20c87 091b0826
+[Q ] stat a0: m0=4.902 m1=4.500 s0=5.425e+01 s1=7.910e+01
+[Q ] masks[18]=0x0f00 masks[0]=0x0000 masks[1]=0x0000
+[Q ] a0 cs=0 pt=18 lg0=0000c60f lg1=000039aa (inf=00)
+[Q ] a0 cs=1 pt=18 lg0=0000fc00 lg1=0000fc00 (inf=11)
+[Q ] a0 cs=2 pt=18 lg0=0000fc00 lg1=0000fc00 (inf=11)
+[Q ] a0 cs=3 pt=18 lg0=0000fc00 lg1=0000fc00 (inf=11)
+[Q ] a0 cs=4 pt=18 lg0=0000fc00 lg1=0000fc00 (inf=11)
+[Q ] a0 cs=5 pt=18 lg0=0000fc00 lg1=0000fc00 (inf=11)
+[Q ] a0 cs=6 pt=18 lg0=0000fc00 lg1=0000fc00 (inf=11)
+[Q ] a0 cs=7 pt=18 lg0=0000fc00 lg1=0000fc00 (inf=11)
+[Q ] a0 cs=8 pt=18 lg0=0000b8ad lg1=00003c3e (inf=00)
+[Q ] a0 cs=9 pt=18 lg0=0000fc00 lg1=0000fc00 (inf=11)
+[Q ] a0 cs=10 pt=18 lg0=0000fc00 lg1=0000fc00 (inf=11)
+[Q ] a0 cs=11 pt=18 lg0=0000fc00 lg1=0000fc00 (inf=11)
+[Q ] ent_ref[0] wg=00000000 00000000 00000000 00000000
+[Q ] ent_ref[1] wg=00000000 00000000 00000000 00000000
+[Q ] ent_ref[2] wg=00000000 00000000 00000000 00000000
+[Q ] ent_ref[500] wg=00000000 00000000 00000000 00000000
+[Q ] ent_ref[501] wg=00000000 00000000 00000000 00000000
+[g ] SPLIT=6 CH=84 warps=768
+[AB] dense-vs-locvalid output: IDENTICAL
+[AB] dense counts mismatch rows = 0 / 64000
+[AB] dense-vs-locvalid valid entries: bad=0 / 192000
+[S1] counts mismatch rows = 0 / 64000
+[V ] valid entries = 246056 / 768000 (32.04%)
+[T4] plan_dense =    0.401 ms plan_locvalid =    0.328 ms speedup = 1.221x
+[D ] determinism: IDENTICAL
+[H ] output_hash=6df351fd92e7a502
+[Q ] max|got|=2.0337e-01 got[a0][0..3]=9.8801e-03 4.7607e-02 1.8402e-02 -1.3634e-02
+[S5] out[A,C] vs host fp32 anchor-sum: max_abs=4.2722e-05 max_rel=1.079e-03 viol=0/8192
+[F ] device-vs-replica VALID slots (rows<16000): bad=87 first=(row 168 slot 2)
+[F ] row 168 slot 2 (cnt=4) DEV wk=(3.405762e-01,1.098633e-02,6.281738e-01,2.026367e-02) off=(5468672,5468928,5476864,5477120) wg=012805bc 0a381df6 01ae1233 0a980029
+[F ]                              HOS wk=(3.405762e-01,1.098633e-02,6.281738e-01,2.026367e-02) off=(5468672,5468928,5476864,5477120) wg=012805bb 0a381df6 01ae1233 0a980029
+[F ] kernel check vs DEVICE entries: max|dev-host(devent)|=4.2722e-05 (a=29 ch=0)
+[T5] gather_v5 =    1.219 ms
+==== case C: A=400 pts=80 N=32000 (expect SPLIT from A)
+[D2] row18 g=0 v=1.3213e+00 stat_m=4.164 stat_s=3.097e+01 wgd=1.8813e-03 half=0x17b5
+[D2] row18 g=1 v=2.7363e+00 stat_m=4.371 stat_s=2.807e+01 wgd=6.9473e-03 half=0x1f1d
+[D2] row18 g=2 v=-3.2043e-03 stat_m=4.305 stat_s=2.726e+01 wgd=4.9392e-04 half=0x100c
+[D2] row18 g=3 v=2.4199e+00 stat_m=5.145 stat_s=1.335e+01 wgd=4.9116e-03 half=0x1d08
+[Q ] ent_ref[18].wk.x=1.640625e-01 wg hex=1f1d17b5 1d08100c 06ea1394 105a0dfc
+[Q ] stat a0: m0=4.164 m1=4.371 s0=3.097e+01 s1=2.807e+01
+[Q ] masks[18]=0x0f00 masks[0]=0x0000 masks[1]=0x0000
+[Q ] a0 cs=0 pt=18 lg0=0000c60f lg1=000039aa (inf=00)
+[Q ] a0 cs=1 pt=18 lg0=0000bef0 lg1=000033e5 (inf=00)
+[Q ] a0 cs=2 pt=18 lg0=000037d2 lg1=000039a0 (inf=00)
+[Q ] a0 cs=3 pt=18 lg0=00003989 lg1=00003473 (inf=00)
+[Q ] a0 cs=4 pt=18 lg0=0000bdea lg1=00002cb8 (inf=00)
+[Q ] a0 cs=5 pt=18 lg0=0000c10f lg1=000035b4 (inf=00)
+[Q ] a0 cs=6 pt=18 lg0=0000bb90 lg1=0000b950 (inf=00)
+[Q ] a0 cs=7 pt=18 lg0=0000fc00 lg1=0000fc00 (inf=11)
+[Q ] a0 cs=8 pt=18 lg0=0000b8ad lg1=00003c3e (inf=00)
+[Q ] a0 cs=9 pt=18 lg0=0000bcf8 lg1=0000be23 (inf=00)
+[Q ] a0 cs=10 pt=18 lg0=00003923 lg1=00003e90 (inf=00)
+[Q ] a0 cs=11 pt=18 lg0=00003ad9 lg1=0000bff3 (inf=00)
+[Q ] ent_ref[0] wg=00000000 00000000 00000000 00000000
+[Q ] ent_ref[1] wg=00000000 00000000 00000000 00000000
+[Q ] ent_ref[2] wg=00000000 00000000 00000000 00000000
+[Q ] ent_ref[500] wg=00000000 00000000 00000000 00000000
+[Q ] ent_ref[501] wg=00000000 00000000 00000000 00000000
+[g ] SPLIT=2 CH=40 warps=800
+[AB] dense-vs-locvalid output: IDENTICAL
+[AB] dense counts mismatch rows = 0 / 32000
+[AB] dense-vs-locvalid valid entries: bad=0 / 30720
+[S1] counts mismatch rows = 0 / 32000
+[V ] valid entries = 121568 / 384000 (31.66%)
+[T4] plan_dense =    0.231 ms plan_locvalid =    0.182 ms speedup = 1.272x
+[D ] determinism: IDENTICAL
+[H ] output_hash=445568f2425eea8b
+[Q ] max|got|=5.9717e-01 got[a0][0..3]=4.6997e-03 2.8419e-03 -1.2161e-02 -1.9848e-04
+[S5] out[A,C] vs host fp32 anchor-sum: max_abs=1.2156e-04 max_rel=1.721e-03 viol=0/8192
+[F ] device-vs-replica VALID slots (rows<2560): bad=9 first=(row 205 slot 2)
+[F ] row 205 slot 2 (cnt=4) DEV wk=(4.188232e-01,1.514893e-01,3.155518e-01,1.141357e-01) off=(5484544,5484800,5492736,5492992) wg=0d101b8c 158a01c6 17fa0484 035f0c0a
+[F ]                              HOS wk=(4.188232e-01,1.514893e-01,3.155518e-01,1.141357e-01) off=(5484544,5484800,5492736,5492992) wg=0d101b8c 158a01c6 17fa0484 03600c0a
+[F ] kernel check vs DEVICE entries: max|dev-host(devent)|=1.2156e-04 (a=5 ch=153)
+[T5] gather_v5 =    0.575 ms
+BENCH_V5_DONE
